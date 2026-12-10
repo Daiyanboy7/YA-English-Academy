@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>Student Dashboard | YA English Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['DM Sans','sans-serif'] } } } };
+  </script>
+  <script src="config.js"></script>
+  <script>window.__yaSession = requireAuth('student');</script>
+  <style>
+    :root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:rgba(255,255,255,.09);--muted:#929292;--white:#f7f7f5}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;background-image:radial-gradient(ellipse at 78% -12%,rgba(255,255,255,.13),transparent 34%),radial-gradient(ellipse at 0% 42%,rgba(120,120,120,.08),transparent 30%);background-attachment:fixed}
+    ::selection{background:#fff;color:#000}
+    .shell{width:min(1180px,calc(100% - 44px));margin:auto}
+    .topbar{position:sticky;top:12px;z-index:30;margin:12px auto 0;width:min(1220px,calc(100% - 28px));border:1px solid rgba(255,255,255,.13);background:rgba(17,17,17,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:20px;box-shadow:0 16px 55px rgba(0,0,0,.28)}
+    .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#a9a9a9);color:#090909;font:800 14px Manrope;box-shadow:0 5px 22px rgba(255,255,255,.12)}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a5a5a5;font-weight:800}
+    .panel{background:linear-gradient(145deg,rgba(27,27,27,.96),rgba(15,15,15,.96));border:1px solid var(--line);border-radius:25px;box-shadow:0 22px 70px rgba(0,0,0,.22);position:relative;overflow:hidden}
+    .panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);pointer-events:none}
+    .welcome{background:radial-gradient(ellipse at 83% 15%,rgba(255,255,255,.19),transparent 34%),linear-gradient(120deg,#202020 0%,#111 55%,#090909 100%);min-height:220px}
+    .welcome:after{content:"YA";position:absolute;right:5%;bottom:-65px;font:800 clamp(150px,23vw,290px)/1 Manrope;letter-spacing:-.12em;color:rgba(255,255,255,.035);pointer-events:none}
+    .welcome-content{position:relative;z-index:1}
+    .action{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:11px 16px;font-size:12px;font-weight:800;transition:.22s ease;background:rgba(255,255,255,.055);color:#f5f5f5}
+    .action:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.13)}
+    .action.primary{background:#f4f4f2;color:#101010;border-color:#f4f4f2}.action.primary:hover{background:#d8d8d5}
+    .section-title{font:800 clamp(19px,2.4vw,24px)/1.2 Manrope;letter-spacing:-.045em}
+    .section-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#303030,#171717);border:1px solid rgba(255,255,255,.12);color:#eee}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+    .count-pill{border:1px solid rgba(255,255,255,.15);background:#202020;border-radius:999px;padding:7px 12px;color:#c9c9c9;font-size:11px;font-weight:700}
+    .filter-btn{border:1px solid rgba(255,255,255,.12)!important;background:#171717!important;color:#aaa!important;border-radius:999px!important;padding:9px 16px!important;font-size:11px!important;font-weight:800!important;transition:.2s!important}
+    .filter-btn:hover{border-color:#aaa!important;color:white!important;transform:translateY(-1px)}
+    .filter-btn[data-filter="All"]{background:#f4f4f2!important;color:#111!important;border-color:#f4f4f2!important}
+    .filter-btn.active{background:#f4f4f2!important;color:#111!important;border-color:#f4f4f2!important}
+    .filter-btn:not(.active)[data-filter="All"]{background:#171717!important;color:#aaa!important;border-color:rgba(255,255,255,.12)!important}
+    #materialsGrid article{background:linear-gradient(145deg,#202020,#131313)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:21px!important;padding:19px!important;min-height:205px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    #materialsGrid article:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.32)!important;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+    #materialsGrid article h3{font:700 15px/1.45 Manrope;letter-spacing:-.02em}
+    #materialsGrid article .mt-4{border-color:rgba(255,255,255,.1)!important}
+    #materialsGrid article a,#materialsGrid article button{border-radius:11px!important;padding:10px!important;transition:.2s}
+    #materialsGrid article a{background:#292929!important;border-color:#454545!important}
+    #materialsGrid article button{background:#f1f1ef!important;color:#111!important}
+    #materialsGrid article a:hover,#materialsGrid article button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    #scheduleCardsMobile article{background:linear-gradient(145deg,#202020,#131313)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:19px!important;padding:17px!important}
+    table{border-spacing:0}
+    thead th{color:#888!important;font-size:10px!important;letter-spacing:.15em;padding-top:12px;padding-bottom:14px}
+    tbody tr{border-color:rgba(255,255,255,.08)!important;transition:background .2s}
+    tbody tr:hover{background:rgba(255,255,255,.045)}
+    tbody td{padding-top:17px!important;padding-bottom:17px!important}
+    #scheduleTableBody tr.bg-\[\#0A2347\]\/90{background:rgba(255,255,255,.055)!important}
+    #dashboardAlert{border-radius:14px}
+    .filter-btn:focus-visible,.action:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+    .fade-up{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:640px){.shell{width:calc(100% - 28px)}.topbar{top:7px;margin-top:7px;width:calc(100% - 14px);border-radius:16px}.panel{border-radius:20px}.welcome{min-height:235px}.section-head{align-items:flex-start}.welcome:after{right:2%;bottom:-32px;font-size:170px}.action{padding:10px 12px}.filter-btn{padding:8px 13px!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="topbar">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="brand-mark">YA</div>
+        <div class="leading-tight">
+          <span class="block text-[12px] font-extrabold tracking-[.13em] text-white">YA ENGLISH ACADEMY</span>
+          <span class="block mt-1 text-[10px] font-medium tracking-wide text-neutral-500">STUDENT PORTAL <span class="mx-1 text-neutral-700">/</span> LEARN WITHOUT LIMITS</span>
+        </div>
+      </a>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-3 py-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_9px_white]"></span>
+          <span id="studentNameEl" class="text-xs font-bold text-white">Student</span>
+          <span id="studentBatchBadge"></span>
+        </div>
+        <button id="logoutBtn" type="button" class="action !py-2 !px-3.5">Log out <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell space-y-6 py-7 sm:py-10">
+    <section class="panel welcome fade-up p-6 sm:p-9">
+      <div class="welcome-content flex h-full flex-col justify-between gap-7 sm:flex-row sm:items-end">
+        <div class="max-w-2xl">
+          <p class="eyebrow flex items-center gap-2"><span class="h-px w-7 bg-white/60"></span> YOUR LEARNING SPACE</p>
+          <h1 class="mt-4 font-extrabold tracking-[-.065em] text-white" style="font-family:Manrope;font-size:clamp(34px,6vw,58px);line-height:1.04">Welcome back,<br><span id="welcomeName" class="text-neutral-400">Student</span><span class="text-white">.</span></h1>
+          <p class="mt-4 text-xs leading-6 text-neutral-400 sm:text-sm">Login ID <span id="studentLoginId" class="font-bold text-neutral-200"></span><span class="mx-2 text-neutral-700">•</span>Your classes and study resources, all in one place.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="refreshDataBtn" type="button" class="action primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg>Refresh updates</button>
+          <a href="index.html" class="action">Homepage <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div id="dashboardAlert" class="hidden border border-red-400/30 bg-red-950/40 px-4 py-3 text-xs text-red-200" role="alert"></div>
+
+    <section aria-labelledby="scheduleHeading" class="panel fade-up p-5 sm:p-7">
+      <div class="section-head">
+        <div class="flex items-center gap-3">
+          <div class="section-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></div>
+          <div><p class="eyebrow mb-1">STAY ON TRACK</p><h2 id="scheduleHeading" class="section-title">Class schedule</h2><p class="mt-1 text-xs text-neutral-500">Live timings and topics updated by Sir</p></div>
+        </div>
+        <span id="scheduleCount" class="count-pill">Loading...</span>
+      </div>
+      <div id="scheduleCardsMobile" class="space-y-3 md:hidden"></div>
+      <div class="hidden overflow-x-auto md:block">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead><tr class="border-b border-white/10"><th class="py-3 pr-4">BATCH</th><th class="py-3 pr-4">DAY / DATE</th><th class="py-3 pr-4">TIME</th><th class="py-3 pr-4">TOPIC</th><th class="py-3">LOCATION / MODE</th></tr></thead>
+          <tbody id="scheduleTableBody" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+      <div id="scheduleEmpty" class="hidden py-10 text-center text-xs text-neutral-500"><div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/[.03] text-xl">⌁</div>No class schedules posted yet. Check back soon!</div>
+    </section>
+
+    <section aria-labelledby="materialsHeading" class="panel fade-up p-5 sm:p-7" style="animation-delay:.08s">
+      <div class="section-head flex-col sm:flex-row sm:items-end">
+        <div class="flex items-center gap-3">
+          <div class="section-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div>
+          <div><p class="eyebrow mb-1">THE KNOWLEDGE VAULT</p><h2 id="materialsHeading" class="section-title">Study materials</h2><p class="mt-1 text-xs text-neutral-500">Notes, lecture sheets and practice sets from Sir</p></div>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter study materials by batch">
+          <button type="button" data-filter="All" class="filter-btn active">All files</button>
+          <button type="button" data-filter="SSC" class="filter-btn">SSC</button>
+          <button type="button" data-filter="HSC" class="filter-btn">HSC</button>
+        </div>
+      </div>
+      <div id="materialsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="materialsEmpty" class="hidden py-10 text-center text-xs text-neutral-500"><div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/[.03]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg></div>No study materials found for this filter yet.</div>
+    </section>
+    <footer class="flex flex-col items-center justify-between gap-2 border-t border-white/[.07] py-5 text-[10px] tracking-wide text-neutral-600 sm:flex-row"><span>© YA ENGLISH ACADEMY</span><span>BUILT FOR FOCUS. DESIGNED FOR LEARNING.</span></footer>
+  </main>
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      const session = window.__yaSession || requireAuth('student');
+      if (!session) return;
+
+      const sb = getSupabaseClient();
+      let allMaterials = [];
+      let activeFilter = 'All';
+
+      // Populate Header & Welcome Strip
+      document.getElementById('studentNameEl').textContent = session.full_name;
+      document.getElementById('welcomeName').textContent = session.full_name;
+      document.getElementById('studentLoginId').textContent = session.login_id;
+      document.getElementById('studentBatchBadge').innerHTML = renderBatchPill(session.batch);
+
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+
+      function showError(msg) {
+        const el = document.getElementById('dashboardAlert');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function hideError() {
+        document.getElementById('dashboardAlert').classList.add('hidden');
+      }
+
+      function renderFileTypeBadge(fileType) {
+        const safe = escapeHtml(fileType || 'PDF');
+        if (fileType === 'PDF') {
+          return '<span class="rounded-md border border-white/20 bg-white/[.06] px-2 py-0.5 text-[11px] font-bold text-neutral-300">PDF</span>';
+        }
+        if (fileType === 'Sheet') {
+          return '<span class="rounded-md border border-[#1B6B4A] bg-[#1B6B4A]/30 px-2 py-0.5 text-[11px] font-bold text-emerald-200">Sheet</span>';
+        }
+        return `<span class="rounded-md border border-white/10 bg-white/[.04] px-2 py-0.5 text-[11px] font-bold text-neutral-400">${safe}</span>`;
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      // Fetch & Render Schedules (Student's own batch prioritized first)
+      async function loadSchedules() {
+        const mobileWrap = document.getElementById('scheduleCardsMobile');
+        const tableBody = document.getElementById('scheduleTableBody');
+        const emptyEl = document.getElementById('scheduleEmpty');
+        const countEl = document.getElementById('scheduleCount');
+
+        if (!sb) {
+          showError('Supabase is not configured in config.js.');
+          return;
+        }
+
+        try {
+          const { data, error } = await sb
+            .from('schedules')
+            .select('id, batch, day_date, time_slot, topic, room_or_mode, updated_at')
+            .order('updated_at', { ascending: false });
+
+          if (error) throw error;
+
+          const rows = (data || []).slice().sort((a, b) => {
+            const rank = (batch) => {
+              if (batch === session.batch) return 0;
+              if (batch === 'All') return 1;
+              return 2;
+            };
+            return rank(a.batch) - rank(b.batch);
+          });
+
+          countEl.textContent = `${rows.length} Class${rows.length === 1 ? '' : 'es'}`;
+
+          if (rows.length === 0) {
+            mobileWrap.innerHTML = '';
+            tableBody.innerHTML = '';
+            emptyEl.classList.remove('hidden');
+            return;
+          }
+
+          emptyEl.classList.add('hidden');
+
+          // Render Mobile Cards
+          mobileWrap.innerHTML = rows.map(row => {
+            const isMyBatch = row.batch === session.batch;
+            const highlightClass = isMyBatch
+              ? 'border-white/30 bg-white/[.08]'
+              : 'border-white/10 bg-white/[.025]';
+            const myTag = isMyBatch
+              ? '<span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-black">YOUR BATCH</span>'
+              : '';
+
+            return `
+              <article class="rounded-xl border ${highlightClass} p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    ${renderBatchPill(row.batch)}
+                    ${myTag}
+                  </div>
+                  <span class="text-xs font-semibold text-neutral-300">${escapeHtml(row.time_slot)}</span>
+                </div>
+                <h3 class="mt-2.5 text-sm font-bold text-white">${escapeHtml(row.topic)}</h3>
+                <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-400">
+                  <span><strong class="text-white">Day:</strong> ${escapeHtml(row.day_date)}</span>
+                  <span><strong class="text-white">Mode:</strong> ${escapeHtml(row.room_or_mode)}</span>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          // Render Desktop Table
+          tableBody.innerHTML = rows.map(row => {
+            const isMyBatch = row.batch === session.batch;
+            const rowBg = isMyBatch ? 'bg-white/[.06]' : '';
+            const myTag = isMyBatch
+              ? '<span class="ml-2 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-black">YOURS</span>'
+              : '';
+
+            return `
+              <tr class="${rowBg}">
+                <td class="whitespace-nowrap py-3.5 pr-4">${renderBatchPill(row.batch)}${myTag}</td>
+                <td class="py-3.5 pr-4 font-semibold text-white">${escapeHtml(row.day_date)}</td>
+                <td class="whitespace-nowrap py-3.5 pr-4 font-semibold text-neutral-300">${escapeHtml(row.time_slot)}</td>
+                <td class="py-3.5 pr-4 text-white">${escapeHtml(row.topic)}</td>
+                <td class="py-3.5 text-neutral-400">${escapeHtml(row.room_or_mode)}</td>
+              </tr>
+            `;
+          }).join('');
+        } catch (err) {
+          console.error(err);
+          showError('Could not load schedules: ' + (err.message || 'Unknown error'));
+        }
+      }
+
+      // Fetch Study Materials
+      async function loadMaterials() {
+        if (!sb) return;
+        try {
+          const { data, error } = await sb
+            .from('study_materials')
+            .select('id, title, batch, file_type, file_url, uploaded_at')
+            .order('uploaded_at', { ascending: false });
+
+          if (error) throw error;
+          allMaterials = data || [];
+          renderMaterials();
+        } catch (err) {
+          console.error(err);
+          showError('Could not load study materials: ' + (err.message || 'Unknown error'));
+        }
+      }
+
+      function renderMaterials() {
+        const grid = document.getElementById('materialsGrid');
+        const emptyEl = document.getElementById('materialsEmpty');
+
+        const filtered = allMaterials.filter(item => {
+          if (activeFilter === 'All') return true;
+          return item.batch === activeFilter;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        grid.innerHTML = filtered.map(item => `
+          <article class="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[.04] p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                ${renderBatchPill(item.batch)}
+                ${renderFileTypeBadge(item.file_type)}
+              </div>
+              <h3 class="mt-3 text-sm font-bold leading-snug text-white">${escapeHtml(item.title)}</h3>
+              <p class="mt-1 text-[11px] text-neutral-400">Uploaded ${escapeHtml(formatDate(item.uploaded_at))}</p>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+              <a href="${escapeHtml(item.file_url)}" target="_blank" rel="noopener"
+                class="inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/[.06] px-3 py-2 text-xs font-bold text-white hover:border-white/40">
+                View
+              </a>
+              <button type="button" data-download-url="${escapeHtml(item.file_url)}" data-download-title="${escapeHtml(item.title)}"
+                class="download-btn inline-flex items-center justify-center rounded-lg bg-white px-3 py-2 text-xs font-extrabold text-black hover:bg-neutral-200">
+                Download
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        // Bind direct download buttons
+        grid.querySelectorAll('.download-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const url = btn.getAttribute('data-download-url');
+            const title = btn.getAttribute('data-download-title') || 'study-material';
+            const origText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            try {
+              const res = await fetch(url);
+              if (!res.ok) throw new Error('Download failed');
+              const blob = await res.blob();
+              const cleanName = title.replace(/[^a-z0-9\-_]+/gi, '_').toLowerCase();
+              const extMatch = url.split('?')[0].match(/\.[a-z0-9]+$/i);
+              const filename = cleanName + (extMatch ? extMatch[0] : '.pdf');
+
+              const blobUrl = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = blobUrl;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              URL.revokeObjectURL(blobUrl);
+            } catch (err) {
+              window.open(url, '_blank', 'noopener');
+            } finally {
+              btn.disabled = false;
+              btn.textContent = origText;
+            }
+          });
+        });
+      }
+
+      // Filter button click handlers
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            const isSelected = b.getAttribute('data-filter') === activeFilter;
+            b.classList.toggle('active', isSelected);
+          });
+          renderMaterials();
+        });
+      });
+
+      document.getElementById('refreshDataBtn').addEventListener('click', async () => {
+        hideError();
+        await Promise.all([loadSchedules(), loadMaterials()]);
+      });
+
+      // Initial load
+      Promise.all([loadSchedules(), loadMaterials()]);
+    })();
+  </script>
+</body>
+</html>
