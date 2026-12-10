@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A2347" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Portal Login | YA English Academy</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,185 +14,345 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            navy: '#0A2347',
-            card: '#12345E',
-            line: '#2A466E',
-            gold: '#E3BA6A',
-            mist: '#D6DFEC',
-            emerald: '#1B6B4A',
-            royal: '#1358C7'
-          },
-          fontFamily: { sans: ['Inter', 'sans-serif'] }
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          boxShadow: {
+            'peak': '0 24px 64px -16px rgba(0, 0, 0, 0.08), 0 4px 16px -4px rgba(0, 0, 0, 0.04)',
+            'box': '0 2px 6px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255, 255, 255, 1)',
+            'btn': '0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 4px 10px -2px rgba(0, 0, 0, 0.1)'
+          }
         }
       }
     };
   </script>
   <style>
-    :root { color-scheme: dark; }
-    body { font-family: 'Inter', sans-serif; background-color: #0A2347; color: #FFFFFF; }
+    :root { color-scheme: light; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #09090B;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(0, 0, 0, 0.04) 0px, transparent 45%),
+        radial-gradient(at 85% 90%, rgba(0, 0, 0, 0.045) 0px, transparent 50%),
+        radial-gradient(#E4E4E7 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* Monochrome Gradient Border Wrapper */
+    .gradient-frame {
+      background: linear-gradient(145deg, #000000 0%, #A1A1AA 40%, #E4E4E7 70%, #18181B 100%);
+      padding: 1.5px;
+      border-radius: 1.75rem;
+    }
+
+    /* Tactile Input Box */
+    .peak-input {
+      background: linear-gradient(180deg, #FAFAFA 0%, #FFFFFF 100%);
+      border: 1.5px solid #E4E4E7;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .peak-input:hover {
+      border-color: #A1A1AA;
+    }
+    .peak-input:focus {
+      background: #FFFFFF;
+      border-color: #000000;
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Peak Monochrome Gradient Button */
+    .peak-btn-primary {
+      background: linear-gradient(135deg, #000000 0%, #27272A 50%, #09090B 100%);
+      color: #FFFFFF;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .peak-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #18181B 0%, #3F3F46 50%, #000000 100%);
+      box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.3);
+    }
+    .peak-btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    /* Upload / Avatar Dropzone Styling */
+    .upload-box {
+      background: linear-gradient(180deg, #FAFAFA 0%, #F4F4F5 100%);
+      border: 1.5px dashed #A1A1AA;
+      transition: all 0.2s ease;
+    }
+    .upload-box:hover, .upload-box.drag-active {
+      border-color: #000000;
+      border-style: solid;
+      background: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#0A2347] text-white antialiased">
-  <div class="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-8">
-    <!-- Top Back Link -->
-    <div class="mb-5 flex items-center justify-between">
-      <a href="index.html" class="inline-flex items-center gap-2 rounded-lg border border-[#2A466E] bg-[#12345E] px-3.5 py-2 text-xs font-semibold text-[#D6DFEC] hover:border-[#E3BA6A] hover:text-white">
-        <span>←</span> Back to Home
+<body class="min-h-screen antialiased selection:bg-black selection:text-white">
+  <div class="mx-auto flex min-h-screen w-full max-w-[460px] flex-col justify-center px-4 py-10">
+    
+    <!-- Top Navigation Bar -->
+    <div class="mb-6 flex items-center justify-between">
+      <a href="index.html" class="group inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/90 px-4 py-2 text-xs font-semibold text-zinc-700 shadow-box backdrop-blur-sm transition-all hover:border-black hover:text-black">
+        <svg class="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Back to Home
       </a>
-      <span class="text-xs font-bold tracking-[0.14em] text-[#E3BA6A]">YA ENGLISH ACADEMY</span>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5">
+        <span class="h-1.5 w-1.5 rounded-full bg-black"></span>
+        <span class="text-[11px] font-extrabold tracking-[0.16em] text-black uppercase">YA English Academy</span>
+      </div>
     </div>
 
     <!-- Already Signed In Banner (hidden unless session exists) -->
-    <div id="existingSessionBanner" class="mb-4 hidden rounded-xl border border-[#2A466E] bg-[#12345E] p-3.5 text-xs">
+    <div id="existingSessionBanner" class="mb-5 hidden rounded-2xl border border-zinc-200 bg-gradient-to-r from-zinc-50 via-white to-zinc-100 p-4 shadow-box">
       <div class="flex items-center justify-between gap-3">
-        <div>
-          <p class="font-semibold text-white">Active session: <span id="existingName" class="text-[#E3BA6A]"></span></p>
-          <p class="mt-0.5 text-[#D6DFEC]">Continue where you left off or sign in below.</p>
+        <div class="flex items-center gap-3">
+          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-black text-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-black">Active: <span id="existingName" class="underline decoration-zinc-400 underline-offset-2"></span></p>
+            <p class="mt-0.5 text-[11px] text-zinc-500">Resume your portal session</p>
+          </div>
         </div>
-        <a id="continueDashboardLink" href="student-dashboard.html" class="shrink-0 rounded-lg bg-[#E3BA6A] px-3 py-2 font-extrabold text-[#0A2347]">Open</a>
+        <a id="continueDashboardLink" href="student-dashboard.html" class="shrink-0 rounded-xl bg-black px-3.5 py-2 text-xs font-bold text-white transition hover:bg-zinc-800">
+          Open →
+        </a>
       </div>
     </div>
 
     <!-- Config Missing Warning -->
-    <div id="configWarning" class="mb-4 hidden rounded-xl border border-[#E3BA6A] bg-[#12345E] p-4 text-xs leading-relaxed text-[#D6DFEC]">
-      <p class="font-bold text-[#E3BA6A]">Supabase Setup Needed</p>
-      <p class="mt-1">Open <code class="rounded bg-[#0A2347] px-1.5 py-0.5 text-white">config.js</code> and paste your <code class="text-white">SUPABASE_URL</code> and <code class="text-white">SUPABASE_ANON_KEY</code> before signing in.</p>
+    <div id="configWarning" class="mb-5 hidden rounded-2xl border border-zinc-900 bg-zinc-50 p-4 text-xs leading-relaxed text-zinc-700 shadow-box">
+      <div class="flex items-center gap-2 font-extrabold text-black">
+        <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        <span>Supabase Setup Needed</span>
+      </div>
+      <p class="mt-1.5 text-zinc-600">Open <code class="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-black">config.js</code> and paste your <code class="font-mono text-black">SUPABASE_URL</code> and <code class="font-mono text-black">SUPABASE_ANON_KEY</code> before signing in.</p>
     </div>
 
-    <!-- Main Auth Card -->
-    <main id="authCard" class="rounded-2xl border-2 border-[#2A466E] bg-[#12345E] p-6 sm:p-7">
-      <!-- Brand Header -->
-      <div class="mb-5 flex items-center gap-3">
-        <div class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#E3BA6A] bg-[#0A2347] text-base font-extrabold tracking-tight text-[#E3BA6A]">
-          YA
-        </div>
-        <div>
-          <h1 class="text-lg font-extrabold tracking-tight text-white">Academy Portal</h1>
-          <p id="portalSubtitle" class="text-xs text-[#D6DFEC]">Sign in to access your batch schedule &amp; study sheets</p>
-        </div>
-      </div>
-
-      <!-- Role Switcher Toggle -->
-      <div class="mb-5 grid grid-cols-2 gap-2 rounded-xl border border-[#2A466E] bg-[#0A2347] p-1" role="tablist" aria-label="Select login mode">
-        <button id="tabStudent" type="button" role="tab" aria-selected="true"
-          class="rounded-lg border border-[#2A466E] bg-[#12345E] px-3 py-2.5 text-xs font-bold text-white">
-          Student Login
-        </button>
-        <button id="tabAdmin" type="button" role="tab" aria-selected="false"
-          class="rounded-lg border border-transparent px-3 py-2.5 text-xs font-bold text-[#D6DFEC] hover:text-white">
-          Teacher Admin Login
-        </button>
-      </div>
-
-      <!-- Status / Error Message -->
-      <div id="authAlert" class="mb-4 hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium" role="alert" aria-live="polite"></div>
-
-      <!-- LOGIN FORM -->
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label for="loginIdInput" class="mb-1.5 block text-xs font-semibold text-[#D6DFEC]">Login ID</label>
-          <input id="loginIdInput" name="login_id" type="text" required autocomplete="username" placeholder="e.g., YA-SSC-101"
-            class="w-full rounded-xl border border-[#2A466E] bg-[#0A2347] px-3.5 py-3 text-sm text-white placeholder-[#D6DFEC]/40 outline-none focus:border-[#E3BA6A]" />
-        </div>
-
-        <div>
-          <label for="loginPasswordInput" class="mb-1.5 block text-xs font-semibold text-[#D6DFEC]">Password</label>
-          <div class="relative">
-            <input id="loginPasswordInput" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"
-              class="w-full rounded-xl border border-[#2A466E] bg-[#0A2347] py-3 pl-3.5 pr-11 text-sm text-white placeholder-[#D6DFEC]/40 outline-none focus:border-[#E3BA6A]" />
-            <button type="button" data-toggle-pw="loginPasswordInput" aria-label="Toggle password visibility"
-              class="absolute inset-y-0 right-0 flex items-center px-3 text-[#D6DFEC] hover:text-[#E3BA6A]">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-            </button>
+    <!-- Main Auth Card with Monochrome Gradient Border -->
+    <div id="authCard" class="gradient-frame shadow-peak transition-all duration-300">
+      <main class="rounded-[26px] bg-white p-6 sm:p-8">
+        
+        <!-- Brand Header -->
+        <div class="mb-6 flex items-start justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-black via-zinc-800 to-zinc-600 text-base font-extrabold tracking-tighter text-white shadow-md">
+              YA
+              <span class="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white ring-2 ring-white">
+                <span class="h-2 w-2 rounded-full bg-black"></span>
+              </span>
+            </div>
+            <div>
+              <h1 class="bg-gradient-to-r from-black via-zinc-800 to-zinc-500 bg-clip-text text-xl font-extrabold tracking-tight text-transparent">
+                Academy Portal
+              </h1>
+              <p id="portalSubtitle" class="mt-0.5 text-xs font-medium text-zinc-500">
+                Sign in to access your batch schedule &amp; study sheets
+              </p>
+            </div>
           </div>
         </div>
 
-        <button id="loginSubmitBtn" type="submit"
-          class="w-full rounded-xl bg-[#E3BA6A] px-4 py-3 text-sm font-extrabold text-[#0A2347] hover:bg-[#ecc983] disabled:opacity-60">
-          Sign In as Student
-        </button>
+        <!-- Role Switcher Segmented Box -->
+        <div class="mb-6 grid grid-cols-2 gap-1.5 rounded-2xl border border-zinc-200/90 bg-zinc-100/80 p-1.5" role="tablist" aria-label="Select login mode">
+          <button id="tabStudent" type="button" role="tab" aria-selected="true"
+            class="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-black shadow-sm ring-1 ring-black/5 transition-all">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+            </svg>
+            Student Login
+          </button>
+          <button id="tabAdmin" type="button" role="tab" aria-selected="false"
+            class="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold text-zinc-500 transition-all hover:text-black">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            Teacher Admin
+          </button>
+        </div>
 
-        <!-- Switch to Student Registration (visible only in Student mode) -->
-        <div id="registerPrompt" class="border-t border-[#2A466E] pt-4 text-center">
-          <p class="text-xs text-[#D6DFEC]">New to YA English Academy?</p>
-          <button id="openRegisterBtn" type="button"
-            class="mt-2 inline-flex w-full items-center justify-center rounded-xl border border-[#2A466E] bg-[#0A2347] px-4 py-2.5 text-xs font-bold text-[#E3BA6A] hover:border-[#E3BA6A]">
+        <!-- Status / Error Alert Box -->
+        <div id="authAlert" class="mb-5 hidden rounded-xl border px-4 py-3 text-xs font-semibold" role="alert" aria-live="polite"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginIdInput" class="mb-1.5 flex items-center justify-between text-xs font-bold tracking-tight text-zinc-900">
+              <span>Login ID</span>
+              <span class="font-mono text-[10px] font-medium text-zinc-400">REQUIRED</span>
+            </label>
+            <div class="relative">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-400">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
+                </svg>
+              </div>
+              <input id="loginIdInput" name="login_id" type="text" required autocomplete="username" placeholder="e.g., YA-SSC-101"
+                class="peak-input w-full rounded-xl py-3 pl-10 pr-3.5 text-sm font-medium text-black placeholder-zinc-400 outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="loginPasswordInput" class="mb-1.5 block text-xs font-bold tracking-tight text-zinc-900">Password</label>
+            <div class="relative">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-400">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </div>
+              <input id="loginPasswordInput" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"
+                class="peak-input w-full rounded-xl py-3 pl-10 pr-11 text-sm font-medium text-black placeholder-zinc-400 outline-none" />
+              <button type="button" data-toggle-pw="loginPasswordInput" aria-label="Toggle password visibility"
+                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-zinc-400 transition-colors hover:text-black">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="loginSubmitBtn" type="submit"
+            class="peak-btn-primary mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-bold tracking-tight shadow-btn disabled:opacity-50">
+            <span>Sign In as Student</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <!-- Switch to Student Registration (visible only in Student mode) -->
+          <div id="registerPrompt" class="pt-3">
+            <div class="relative flex items-center py-2">
+              <div class="flex-grow border-t border-zinc-200"></div>
+              <span class="mx-3 shrink text-[11px] font-semibold uppercase tracking-wider text-zinc-400">New Student?</span>
+              <div class="flex-grow border-t border-zinc-200"></div>
+            </div>
+            <button id="openRegisterBtn" type="button"
+              class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border-[1.5px] border-zinc-200 bg-gradient-to-b from-white to-zinc-50 px-4 py-3 text-xs font-bold text-black shadow-box transition-all hover:border-black hover:bg-zinc-50">
+              <svg class="h-4 w-4 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+              </svg>
+              Create Student Account
+            </button>
+          </div>
+        </form>
+
+        <!-- STUDENT REGISTRATION FORM (Hidden by default) -->
+        <form id="registerForm" class="hidden space-y-4">
+          <div class="flex items-center justify-between border-b border-zinc-100 pb-3.5">
+            <div>
+              <h2 class="text-sm font-extrabold tracking-tight text-black">Create Student Account</h2>
+              <p class="text-[11px] font-medium text-zinc-500">Register for SSC or HSC batch access</p>
+            </div>
+            <button id="backToLoginBtn" type="button" class="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-bold text-black transition hover:border-black">
+              ← Login
+            </button>
+          </div>
+
+          <!-- Student ID / Photo Upload Box (Optional visual profile box) -->
+          <div>
+            <label class="mb-1.5 flex items-center justify-between text-xs font-bold text-zinc-900">
+              <span>Student Photo / ID Card</span>
+              <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-500">OPTIONAL</span>
+            </label>
+            <label id="uploadDropzone" for="regAvatarInput" class="upload-box group flex cursor-pointer items-center gap-3.5 rounded-2xl p-3.5">
+              <input id="regAvatarInput" type="file" accept="image/*" class="sr-only" />
+              <div id="uploadPreviewBox" class="relative grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-zinc-200 bg-white text-black shadow-sm transition-transform group-hover:scale-105">
+                <!-- Crisp Cloud/Arrow Upload Icon -->
+                <svg id="uploadPlaceholderIcon" class="h-5 w-5 text-zinc-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <img id="uploadPreviewImg" src="" alt="Preview" class="hidden h-full w-full object-cover" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <p id="uploadFileName" class="truncate text-xs font-bold text-black">Click to upload photo or drag &amp; drop</p>
+                <p class="mt-0.5 text-[11px] text-zinc-500">PNG, JPG or WEBP (Max 2MB)</p>
+              </div>
+              <span class="shrink-0 rounded-lg border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-bold text-zinc-700 group-hover:border-black group-hover:text-black">
+                Browse
+              </span>
+            </label>
+          </div>
+
+          <div>
+            <label for="regFullName" class="mb-1.5 block text-xs font-bold text-zinc-900">Full Name</label>
+            <input id="regFullName" name="full_name" type="text" required placeholder="e.g., Rafiqul Islam"
+              class="peak-input w-full rounded-xl px-3.5 py-2.5 text-sm font-medium text-black placeholder-zinc-400 outline-none" />
+          </div>
+
+          <!-- Bento-Style Batch Selector Boxes -->
+          <div>
+            <label class="mb-1.5 block text-xs font-bold text-zinc-900">Select Batch</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="batch" value="SSC" checked class="peer sr-only" />
+                <div class="flex flex-col justify-between rounded-xl border-[1.5px] border-zinc-200 bg-zinc-50/60 p-3 text-zinc-600 transition-all hover:border-zinc-400 peer-checked:border-black peer-checked:bg-gradient-to-br peer-checked:from-black peer-checked:to-zinc-800 peer-checked:text-white peer-checked:shadow-md">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold tracking-tight">SSC Batch</span>
+                    <span class="h-2 w-2 rounded-full bg-current opacity-75"></span>
+                  </div>
+                  <span class="mt-1 text-[10px] font-medium opacity-75">Secondary Level</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="batch" value="HSC" class="peer sr-only" />
+                <div class="flex flex-col justify-between rounded-xl border-[1.5px] border-zinc-200 bg-zinc-50/60 p-3 text-zinc-600 transition-all hover:border-zinc-400 peer-checked:border-black peer-checked:bg-gradient-to-br peer-checked:from-black peer-checked:to-zinc-800 peer-checked:text-white peer-checked:shadow-md">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold tracking-tight">HSC Batch</span>
+                    <span class="h-2 w-2 rounded-full bg-current opacity-75"></span>
+                  </div>
+                  <span class="mt-1 text-[10px] font-medium opacity-75">Higher Secondary</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="regLoginId" class="mb-1.5 block text-xs font-bold text-zinc-900">Desired Login ID</label>
+            <input id="regLoginId" name="login_id" type="text" required placeholder="e.g., YA-SSC-105"
+              class="peak-input w-full rounded-xl px-3.5 py-2.5 text-sm font-medium text-black placeholder-zinc-400 outline-none" />
+          </div>
+
+          <div>
+            <label for="regPassword" class="mb-1.5 block text-xs font-bold text-zinc-900">Password</label>
+            <div class="relative">
+              <input id="regPassword" name="password" type="password" required minlength="4" placeholder="Create a password (min 4 chars)"
+                class="peak-input w-full rounded-xl py-2.5 pl-3.5 pr-11 text-sm font-medium text-black placeholder-zinc-400 outline-none" />
+              <button type="button" data-toggle-pw="regPassword" aria-label="Toggle registration password visibility"
+                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-zinc-400 transition-colors hover:text-black">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="regSubmitBtn" type="submit"
+            class="peak-btn-primary w-full rounded-xl px-4 py-3.5 text-sm font-bold tracking-tight shadow-btn disabled:opacity-50">
             Create Student Account
           </button>
-        </div>
-      </form>
+        </form>
+      </main>
+    </div>
 
-      <!-- STUDENT REGISTRATION FORM (Hidden by default) -->
-      <form id="registerForm" class="hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-[#2A466E] pb-3">
-          <div>
-            <h2 class="text-sm font-bold text-white">Create Student Account</h2>
-            <p class="text-[11px] text-[#D6DFEC]">Register for SSC or HSC batch access</p>
-          </div>
-          <button id="backToLoginBtn" type="button" class="text-xs font-semibold text-[#E3BA6A] hover:underline">
-            ← Back to Login
-          </button>
-        </div>
-
-        <div>
-          <label for="regFullName" class="mb-1.5 block text-xs font-semibold text-[#D6DFEC]">Full Name</label>
-          <input id="regFullName" name="full_name" type="text" required placeholder="e.g., Rafiqul Islam"
-            class="w-full rounded-xl border border-[#2A466E] bg-[#0A2347] px-3.5 py-2.5 text-sm text-white placeholder-[#D6DFEC]/40 outline-none focus:border-[#E3BA6A]" />
-        </div>
-
-        <div>
-          <label class="mb-1.5 block text-xs font-semibold text-[#D6DFEC]">Select Batch</label>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer">
-              <input type="radio" name="batch" value="SSC" checked class="peer sr-only" />
-              <span class="flex items-center justify-center rounded-xl border border-[#2A466E] bg-[#0A2347] py-2.5 text-xs font-bold text-[#D6DFEC] peer-checked:border-[#1B6B4A] peer-checked:bg-[#1B6B4A] peer-checked:text-white">
-                SSC Batch
-              </span>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="batch" value="HSC" class="peer sr-only" />
-              <span class="flex items-center justify-center rounded-xl border border-[#2A466E] bg-[#0A2347] py-2.5 text-xs font-bold text-[#D6DFEC] peer-checked:border-[#1358C7] peer-checked:bg-[#1358C7] peer-checked:text-white">
-                HSC Batch
-              </span>
-            </label>
-          </div>
-        </div>
-
-        <div>
-          <label for="regLoginId" class="mb-1.5 block text-xs font-semibold text-[#D6DFEC]">Desired Login ID</label>
-          <input id="regLoginId" name="login_id" type="text" required placeholder="e.g., YA-SSC-105"
-            class="w-full rounded-xl border border-[#2A466E] bg-[#0A2347] px-3.5 py-2.5 text-sm text-white placeholder-[#D6DFEC]/40 outline-none focus:border-[#E3BA6A]" />
-        </div>
-
-        <div>
-          <label for="regPassword" class="mb-1.5 block text-xs font-semibold text-[#D6DFEC]">Password</label>
-          <div class="relative">
-            <input id="regPassword" name="password" type="password" required minlength="4" placeholder="Create a password (min 4 chars)"
-              class="w-full rounded-xl border border-[#2A466E] bg-[#0A2347] py-2.5 pl-3.5 pr-11 text-sm text-white placeholder-[#D6DFEC]/40 outline-none focus:border-[#E3BA6A]" />
-            <button type="button" data-toggle-pw="regPassword" aria-label="Toggle registration password visibility"
-              class="absolute inset-y-0 right-0 flex items-center px-3 text-[#D6DFEC] hover:text-[#E3BA6A]">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <button id="regSubmitBtn" type="submit"
-          class="w-full rounded-xl bg-[#E3BA6A] px-4 py-3 text-sm font-extrabold text-[#0A2347] hover:bg-[#ecc983] disabled:opacity-60">
-          Create Student Account
-        </button>
-      </form>
-    </main>
-
-    <p class="mt-5 text-center text-[11px] text-[#D6DFEC]/70">
-      Need help? Contact YA English Academy on WhatsApp: 01611610011
-    </p>
+    <!-- Footer Support Box -->
+    <div class="mt-6 flex items-center justify-center gap-2 text-center text-[11px] font-medium text-zinc-500">
+      <span>Need help? WhatsApp Support:</span>
+      <a href="https://wa.me/8801611610011" target="_blank" rel="noopener" class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono font-bold text-black transition hover:border-black">
+        01611610011
+      </a>
+    </div>
   </div>
 
   <!-- Supabase JS v2 CDN & Shared Config -->
@@ -215,12 +375,12 @@
       const authAlert = document.getElementById('authAlert');
 
       // Show config warning if keys are not set yet
-      if (!isSupabaseConfigured()) {
+      if (typeof isSupabaseConfigured === 'function' && !isSupabaseConfigured()) {
         document.getElementById('configWarning').classList.remove('hidden');
       }
 
       // Show quick-continue banner if user already has a saved session
-      const existing = getSession();
+      const existing = typeof getSession === 'function' ? getSession() : null;
       if (existing) {
         const banner = document.getElementById('existingSessionBanner');
         document.getElementById('existingName').textContent = `${existing.full_name} (${existing.role.toUpperCase()})`;
@@ -231,11 +391,11 @@
 
       function showAlert(message, type) {
         authAlert.textContent = message;
-        authAlert.className = 'mb-4 rounded-xl border px-3.5 py-2.5 text-xs font-medium';
+        authAlert.className = 'mb-5 rounded-xl border px-4 py-3 text-xs font-semibold';
         if (type === 'error') {
-          authAlert.classList.add('border-red-400/50', 'bg-red-950/60', 'text-red-200');
+          authAlert.classList.add('border-black', 'bg-zinc-950', 'text-white');
         } else {
-          authAlert.classList.add('border-[#1B6B4A]', 'bg-[#1B6B4A]/30', 'text-emerald-200');
+          authAlert.classList.add('border-zinc-300', 'bg-zinc-100', 'text-black');
         }
         authAlert.classList.remove('hidden');
       }
@@ -253,30 +413,24 @@
         registerForm.classList.add('hidden');
 
         if (role === 'admin') {
-          authCard.classList.remove('border-[#2A466E]');
-          authCard.classList.add('border-[#E3BA6A]');
-
-          tabAdmin.className = 'rounded-lg border border-[#E3BA6A] bg-[#E3BA6A] px-3 py-2.5 text-xs font-extrabold text-[#0A2347]';
+          tabAdmin.className = 'flex items-center justify-center gap-2 rounded-xl bg-black px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all';
           tabAdmin.setAttribute('aria-selected', 'true');
-          tabStudent.className = 'rounded-lg border border-transparent px-3 py-2.5 text-xs font-bold text-[#D6DFEC] hover:text-white';
+          tabStudent.className = 'flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold text-zinc-500 transition-all hover:text-black';
           tabStudent.setAttribute('aria-selected', 'false');
 
           portalSubtitle.textContent = 'Teacher Admin Control Panel access';
           loginIdInput.placeholder = 'e.g., admin_ya';
-          loginSubmitBtn.textContent = 'Sign In as Teacher Admin';
+          loginSubmitBtn.querySelector('span').textContent = 'Sign In as Teacher Admin';
           registerPrompt.classList.add('hidden');
         } else {
-          authCard.classList.remove('border-[#E3BA6A]');
-          authCard.classList.add('border-[#2A466E]');
-
-          tabStudent.className = 'rounded-lg border border-[#2A466E] bg-[#12345E] px-3 py-2.5 text-xs font-bold text-white';
+          tabStudent.className = 'flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-2.5 text-xs font-bold text-black shadow-sm ring-1 ring-black/5 transition-all';
           tabStudent.setAttribute('aria-selected', 'true');
-          tabAdmin.className = 'rounded-lg border border-transparent px-3 py-2.5 text-xs font-bold text-[#D6DFEC] hover:text-white';
+          tabAdmin.className = 'flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold text-zinc-500 transition-all hover:text-black';
           tabAdmin.setAttribute('aria-selected', 'false');
 
           portalSubtitle.textContent = 'Sign in to access your batch schedule & study sheets';
           loginIdInput.placeholder = 'e.g., YA-SSC-101';
-          loginSubmitBtn.textContent = 'Sign In as Student';
+          loginSubmitBtn.querySelector('span').textContent = 'Sign In as Student';
           registerPrompt.classList.remove('hidden');
         }
       }
@@ -293,10 +447,7 @@
       }
 
       document.getElementById('openRegisterBtn').addEventListener('click', openSignupForm);
-
-      document.getElementById('backToLoginBtn').addEventListener('click', () => {
-        setMode('student');
-      });
+      document.getElementById('backToLoginBtn').addEventListener('click', () => setMode('student'));
 
       // Auto-open Student Sign Up form when linked via login.html?mode=signup or #signup
       const urlMode = new URLSearchParams(window.location.search).get('mode');
@@ -313,12 +464,52 @@
         });
       });
 
+      // Interactive Upload Box Preview & Drag-and-Drop
+      const uploadInput = document.getElementById('regAvatarInput');
+      const uploadDropzone = document.getElementById('uploadDropzone');
+      const uploadFileName = document.getElementById('uploadFileName');
+      const uploadPlaceholderIcon = document.getElementById('uploadPlaceholderIcon');
+      const uploadPreviewImg = document.getElementById('uploadPreviewImg');
+
+      function handleFilePreview(file) {
+        if (!file) return;
+        uploadFileName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          uploadPreviewImg.src = e.target.result;
+          uploadPreviewImg.classList.remove('hidden');
+          uploadPlaceholderIcon.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      uploadInput.addEventListener('change', (e) => handleFilePreview(e.target.files[0]));
+      ['dragenter', 'dragover'].forEach(evt => {
+        uploadDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          uploadDropzone.classList.add('drag-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        uploadDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          uploadDropzone.classList.remove('drag-active');
+        });
+      });
+      uploadDropzone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          uploadInput.files = e.dataTransfer.files;
+          handleFilePreview(file);
+        }
+      });
+
       // Handle Login
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         clearAlert();
 
-        const sb = getSupabaseClient();
+        const sb = typeof getSupabaseClient === 'function' ? getSupabaseClient() : null;
         if (!sb) {
           showAlert('Please add your Supabase URL and Anon Key in config.js first.', 'error');
           return;
@@ -333,8 +524,9 @@
         }
 
         loginSubmitBtn.disabled = true;
-        const originalText = loginSubmitBtn.textContent;
-        loginSubmitBtn.textContent = 'Signing in...';
+        const labelSpan = loginSubmitBtn.querySelector('span');
+        const originalText = labelSpan.textContent;
+        labelSpan.textContent = 'Authenticating...';
 
         try {
           const { data, error } = await sb
@@ -351,7 +543,7 @@
           }
 
           if (data.role !== activeRole) {
-            const correctTab = data.role === 'admin' ? 'Teacher Admin Login' : 'Student Login';
+            const correctTab = data.role === 'admin' ? 'Teacher Admin' : 'Student Login';
             showAlert(`This account belongs to ${correctTab}. Please switch tabs above.`, 'error');
             return;
           }
@@ -363,7 +555,7 @@
           showAlert(err.message || 'Connection error. Please check your internet or Supabase setup.', 'error');
         } finally {
           loginSubmitBtn.disabled = false;
-          loginSubmitBtn.textContent = originalText;
+          labelSpan.textContent = originalText;
         }
       });
 
@@ -372,7 +564,7 @@
         e.preventDefault();
         clearAlert();
 
-        const sb = getSupabaseClient();
+        const sb = typeof getSupabaseClient === 'function' ? getSupabaseClient() : null;
         if (!sb) {
           showAlert('Please add your Supabase URL and Anon Key in config.js first.', 'error');
           return;
