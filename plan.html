@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0a0a">
+<title>EXAM SPRINT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --fs:14; --ga:.25; --bg-blur:0px; --overlay:0;
+  --font-main:'IBM Plex Mono','Noto Sans Bengali',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r-md:.95rem; --r-lg:1.35rem; --glass-blur:22px;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0d0b14; --text:#f8f7fc; --text-2:rgba(248,247,252,.78); --text-3:rgba(248,247,252,.52);
+  --glass-rgb:18,15,28; --glass-border:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.14);
+  --fill-1:rgba(255,255,255,.06); --fill-2:rgba(255,255,255,.10); --fill-3:rgba(255,255,255,.18);
+  --line:rgba(255,255,255,.14); --accent:#f8f7fc; --on-accent:#110d1d;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.68),0 2px 6px rgba(0,0,0,.28);
+  --ov-rgb:10,8,18; --g1:rgba(168,85,247,.18); --g2:rgba(255,255,255,.08); --orb:rgba(168,85,247,.16);
+}
+[data-theme=light]{
+  color-scheme:light;
+  --bg:#f2eefc; --text:#120e1f; --text-2:rgba(18,14,31,.74); --text-3:rgba(18,14,31,.52);
+  --glass-rgb:255,255,255; --glass-border:rgba(18,14,31,.11); --glass-hi:rgba(255,255,255,.92);
+  --fill-1:rgba(18,14,31,.045); --fill-2:rgba(18,14,31,.08); --fill-3:rgba(18,14,31,.14);
+  --line:rgba(18,14,31,.12); --accent:#18112b; --on-accent:#faf8ff;
+  --shadow:0 18px 40px -20px rgba(45,20,95,.22),0 2px 6px rgba(18,14,31,.06);
+  --ov-rgb:255,255,255; --g1:rgba(255,255,255,.95); --g2:rgba(139,92,246,.12); --orb:rgba(139,92,246,.12);
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:calc(var(--fs) * 1px);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font-family:var(--font-main);
+  font-size:1rem;line-height:1.5;overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,ol{margin:0}
+ul{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.muted{color:var(--text-2)} .hint{color:var(--text-3);font-size:.78rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:1.15em;height:1.15em;flex:none}
+.eyebrow{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+
+/* ============ BACKGROUND & DEFAULT WHITE/PURPLE WALLPAPER ============ */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:linear-gradient(135deg,#faf8ff 0%,#ece3ff 36%,#c9adff 72%,#8b5cf6 100%)}
+.bg .grad{position:absolute;inset:0;background:
+  radial-gradient(70rem 40rem at 8% -10%,var(--g1),transparent 60%),
+  radial-gradient(60rem 40rem at 100% 110%,var(--g2),transparent 60%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);background:var(--orb);will-change:transform}
+.orb.a{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;animation:drift 32s ease-in-out infinite alternate}
+.orb.b{width:38vmax;height:38vmax;right:-10vmax;bottom:-12vmax;animation:drift 38s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(8vmax,5vmax,0) scale(1.12)}}
+#wp{position:absolute;inset:calc(var(--bg-blur) * -2);
+  background-color:#ede4ff;
+  background-image:var(--wp),linear-gradient(135deg,#faf8ff 0%,#ece3ff 36%,#c9adff 72%,#8b5cf6 100%);
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(var(--bg-blur));opacity:0;transition:opacity .45s}
+[data-wp=top] #wp{background-position:top center}
+[data-wp=bottom] #wp{background-position:bottom center}
+[data-wp=contain] #wp{background-size:contain}
+#wp-ov{position:absolute;inset:0;background:rgba(var(--ov-rgb),var(--overlay));opacity:0;transition:opacity .45s}
+.has-wp #wp,.has-wp #wp-ov{opacity:1}
+.has-wp .grad,.has-wp .orb{display:none}
+
+/* ============ GLASS ============ */
+.glass{background:rgba(var(--glass-rgb),var(--ga));
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(145%);backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+  border:1px solid var(--glass-border);box-shadow:var(--shadow),inset 0 1px 0 var(--glass-hi);border-radius:var(--r-lg)}
+.inset{background:var(--fill-1);border:1px solid var(--line);border-radius:var(--r-md)}
+
+/* ============ ISLAND NAV ============ */
+.island{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;gap:.08rem;padding:.28rem;width:max-content;max-width:calc(100vw - 14px);border-radius:999px;
+  background:rgba(var(--glass-rgb),max(var(--ga),.52));
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid var(--glass-border);box-shadow:var(--shadow),inset 0 1px 0 var(--glass-hi);
+  animation:island-in .7s var(--ease) both}
+@keyframes island-in{from{opacity:0;transform:translate(-50%,-20px) scale(.75)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.island.bump{animation:bump .4s var(--ease)}
+@keyframes bump{40%{transform:translateX(-50%) scale(1.03,.97)}to{transform:translateX(-50%) scale(1)}}
+.island .ind{position:absolute;left:0;top:0;border-radius:999px;background:var(--fill-3);pointer-events:none;
+  transition:transform .5s var(--ease),width .5s var(--ease),height .25s;box-shadow:inset 0 1px 0 var(--glass-hi)}
+.island a{position:relative;z-index:1;display:flex;align-items:center;gap:.45rem;padding:.5rem .95rem;min-height:40px;
+  border-radius:999px;color:var(--text-2);font-size:.86rem;font-weight:500;white-space:nowrap;flex:none;
+  transition:color .2s,transform .18s var(--ease)}
+.island a:hover{color:var(--text)} .island a:active{transform:scale(.93)}
+.island a[aria-current=page]{color:var(--text)}
+.island.compact a{width:min(48px,calc((100vw - 26px) / 5));height:38px;padding:0;justify-content:center}
+.island.compact .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.island.compact .ic{width:19px;height:19px}
+.brand{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:1.5rem;z-index:40;font-weight:600;font-size:.78rem;
+  letter-spacing:.2em;display:none;align-items:center;gap:.6rem}
+.brand i{width:.85rem;height:.85rem;border-radius:.28rem;background:var(--accent);display:block;transform:rotate(45deg)}
+@media(min-width:1180px){.brand{display:flex}}
+
+/* ============ LAYOUT ============ */
+.app{width:100%;max-width:1140px;margin:0 auto;padding:max(4.6rem,72px) .85rem 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
+.view{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;min-width:0;outline:none}
+.card{padding:1.05rem 1.15rem}
+.card h2{font-size:1.18rem;font-weight:600;line-height:1.3}
+.card h3{font-size:.98rem;font-weight:600;line-height:1.35}
+.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.8rem;flex-wrap:wrap}
+.cols{display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cols.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.page-title{padding:.25rem .25rem 0}
+.page-title h1{font-size:clamp(1.45rem,.8rem + 2.6vw,2.15rem);font-weight:600;line-height:1.2}
+.page-title p{margin-top:.3rem;color:var(--text-2);max-width:42rem;font-size:.92rem}
+.reveal{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.static .reveal,[data-enter=off] .reveal{animation:none}
+.swap{animation:swap .4s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+/* ============ BUTTONS & CONTROLS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:max(2.5rem,38px);padding:.45rem 1rem;
+  border-radius:999px;border:1px solid var(--line);background:var(--fill-2);font-size:.88rem;font-weight:500;
+  transition:transform .18s var(--ease),background .2s,opacity .2s;text-align:center}
+.btn:hover{background:var(--fill-3)} .btn:active{transform:scale(.96)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.btn.primary:hover{opacity:.88;background:var(--accent)}
+.btn.danger{border-color:var(--text-3)} .btn.danger:hover{background:var(--accent);color:var(--on-accent)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.icon-btn{display:grid;place-items:center;width:max(2.35rem,38px);height:max(2.35rem,38px);border-radius:50%;border:0;background:transparent;
+  color:var(--text-2);transition:background .2s,color .2s,transform .18s var(--ease)}
+.icon-btn:hover{background:var(--fill-2);color:var(--text)} .icon-btn:active{transform:scale(.9)}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.18rem .6rem;border-radius:999px;background:var(--fill-2);
+  border:1px solid var(--line);font-size:.76rem;color:var(--text-2);line-height:1.45}
+.chip .ic{width:.92em;height:.92em}
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.18rem .65rem;border-radius:999px;font-size:.74rem;
+  border:1px solid var(--line);color:var(--text-2);background:var(--fill-1)}
+.badge.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.seg{display:inline-flex;flex-wrap:wrap;gap:.12rem;padding:.2rem;border-radius:999px;background:var(--fill-1);border:1px solid var(--line)}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;min-height:2.15rem;padding:.3rem .75rem;border:0;border-radius:999px;
+  background:transparent;color:var(--text-2);font-size:.82rem;white-space:nowrap;transition:background .2s,color .2s,transform .18s var(--ease)}
+@media(max-width:440px){.seg{width:100%}.seg button{flex:1;padding:.28rem .45rem;font-size:.78rem}}
+.seg button:active{transform:scale(.95)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.inp{width:100%;min-height:max(2.55rem,40px);padding:.5rem .8rem;border-radius:.8rem;border:1px solid var(--line);
+  background:var(--fill-1);font-size:max(1rem,15px);transition:border-color .2s,background .2s}
+.inp:focus{outline:none;border-color:var(--text-2);background:var(--fill-2)}
+textarea.inp{resize:vertical;min-height:5.8rem;line-height:1.55}
+select.inp{width:auto;min-width:11rem}
+.switch{position:relative;width:2.85rem;height:1.65rem;border-radius:99px;border:1px solid var(--line);background:var(--fill-3);flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:.18rem;left:.18rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--text);transition:transform .25s var(--ease),background .2s}
+.switch[aria-checked=true]{background:var(--accent)}
+.switch[aria-checked=true]::after{transform:translateX(1.18rem);background:var(--on-accent)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:1.6rem;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:.36rem;border-radius:99px;background:linear-gradient(to right,var(--text) var(--fp,50%),var(--fill-3) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.3rem;height:1.3rem;margin-top:-.47rem;border-radius:50%;background:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.4);border:2px solid var(--bg)}
+input[type=range]::-moz-range-track{height:.36rem;border-radius:99px;background:var(--fill-3)}
+input[type=range]::-moz-range-progress{height:.36rem;border-radius:99px;background:var(--text)}
+input[type=range]::-moz-range-thumb{width:1.15rem;height:1.15rem;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+
+/* ============ PROGRESS PRIMITIVES ============ */
+.ring{--sz:5rem;position:relative;display:grid;place-items:center;width:var(--sz);height:var(--sz);flex:none}
+.ring.sm{--sz:3.1rem} .ring.lg{--sz:clamp(5.8rem,16vw,9.5rem)} .ring.xl{--sz:clamp(7rem,20vw,11.5rem)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .trk{fill:none;stroke:var(--fill-2);stroke-width:7}
+.ring .bar{fill:none;stroke:var(--text);stroke-width:7;stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dashoffset .95s var(--ease)}
+.ring-val{position:relative;font-weight:600;font-size:calc(var(--sz) * .22);font-variant-numeric:tabular-nums;line-height:1}
+.ring-val small{font-size:.55em;color:var(--text-2);margin-left:.05em}
+[data-prog=off] .ring .bar,[data-prog=off] .hbar i,[data-prog=off] .vbar i{transition:none}
+.hbar{display:block;height:.44rem;border-radius:99px;background:var(--fill-2);overflow:hidden}
+.hbar i{display:block;height:100%;width:calc(var(--p) * 1%);background:var(--text);border-radius:inherit;transition:width .85s var(--ease)}
+.hbar.mini{height:.26rem}
+.vbar{position:relative;height:7.5rem;width:100%;border-radius:.7rem;background:var(--fill-2);overflow:hidden}
+.vbar i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p) * 1%);background:linear-gradient(to top,var(--text-2),var(--text));transition:height .85s var(--ease)}
+.mring{width:1.2rem;height:1.2rem}
+.mring .mt{fill:none;stroke:var(--fill-3);stroke-width:4}
+.mring .mt.empty{stroke-dasharray:2 4.4}
+.mring .mb{fill:none;stroke:var(--text);stroke-width:4;stroke-linecap:round;stroke-dasharray:100 100}
+.mring .mc{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ HOME ============ */
+.hero{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:clamp(1rem,3vw,2rem);align-items:stretch}
+.hero h1{font-size:clamp(1.75rem,1rem + 3.5vw,3rem);font-weight:600;line-height:1.14;margin:.45rem 0 .65rem}
+.hero .lead{color:var(--text-2);max-width:34rem;font-size:.94rem}
+.hero-meta,.hero-cta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.hero-side{padding:1.05rem;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
+.big-num{font-size:clamp(2.6rem,1.8rem + 4.5vw,4.8rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.timeline{margin-top:.6rem}
+.timeline-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-3);margin-top:.35rem;gap:.4rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.stats{display:grid;gap:.75rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:720px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stat{padding:.85rem .95rem;transition:transform .3s var(--ease),border-color .25s}
+.stat:hover{transform:translateY(-2px);border-color:var(--text-3)}
+.stat-top{display:flex;align-items:center;gap:.5rem}
+.stat-top h3{font-size:.78rem;font-weight:500;color:var(--text-2)}
+.ic-wrap{display:grid;place-items:center;width:1.85rem;height:1.85rem;border-radius:.6rem;background:var(--fill-2);flex:none}
+.stat-val{font-size:clamp(1.45rem,1rem + 1.8vw,2rem);font-weight:600;margin-top:.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat-val small{font-size:.42em;font-weight:400;color:var(--text-2);margin-left:.25rem}
+.stat-cap{font-size:.74rem;color:var(--text-3);margin-top:.25rem}
+.ring-card{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.ring-lines{display:grid;gap:.55rem;flex:1;min-width:10rem}
+.ring-lines div{display:flex;justify-content:space-between;gap:.8rem;padding-bottom:.45rem;border-bottom:1px solid var(--line);font-size:.86rem}
+.ring-lines div:last-child{border:0}
+.ring-lines b{font-variant-numeric:tabular-nums}
+.wk-chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;align-items:end}
+.wk{display:grid;gap:.25rem;text-align:center;justify-items:center}
+.wk b{font-size:.88rem;font-variant-numeric:tabular-nums}
+.wk span{font-size:.74rem;color:var(--text-2)} .wk small{font-size:.66rem;color:var(--text-3)}
+.quick{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fill,minmax(4.8rem,1fr))}
+.qd{display:grid;gap:.1rem;justify-items:start;padding:.55rem .65rem;border-radius:.85rem;border:1px solid var(--line);background:var(--fill-1);text-align:left;
+  transition:transform .2s var(--ease),background .2s,border-color .2s}
+.qd:hover{background:var(--fill-3);transform:translateY(-2px)} .qd:active{transform:scale(.95)}
+.qd b{font-size:1.05rem;line-height:1.2;font-variant-numeric:tabular-nums} .qd span{font-size:.68rem;color:var(--text-2)}
+.qd .hbar{width:100%;margin-top:.28rem}
+.qd.today{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+.qd.full{background:var(--fill-3)}
+
+/* ============ TASKS / PLAN ============ */
+.strip-wrap{display:flex;align-items:center;gap:.25rem;padding:.4rem;width:100%;max-width:100%;min-width:0;overflow:hidden}
+.strip{display:flex;gap:.35rem;overflow-x:auto;scroll-snap-type:x proximity;flex:1 1 0;min-width:0;position:relative;padding:.15rem;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.day-chip{flex:none;scroll-snap-align:center;display:grid;justify-items:center;gap:.08rem;min-width:clamp(3.35rem,14vw,4.1rem);padding:.42rem .45rem;border-radius:.85rem;
+  border:1px solid transparent;background:var(--fill-1);transition:background .2s,transform .18s var(--ease),border-color .2s}
+.day-chip b{font-size:.94rem;font-variant-numeric:tabular-nums} .day-chip span{font-size:.66rem;color:var(--text-2);white-space:nowrap}
+.day-chip .hbar{width:70%;margin-top:.15rem}
+.day-chip:hover{background:var(--fill-3)} .day-chip:active{transform:scale(.94)}
+.day-chip.is-today{border-color:var(--text-3)}
+.day-chip.on{background:var(--accent);color:var(--on-accent)} .day-chip.on span{color:inherit;opacity:.75}
+.day-chip.on .hbar{background:rgba(128,128,128,.35)} .day-chip.on .hbar i{background:var(--on-accent)}
+.panel{padding:clamp(.95rem,2.6vw,1.5rem);width:100%;max-width:100%;min-width:0;overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;min-width:0}
+.panel-head>div:first-child{min-width:0;flex:1 1 13rem}
+.panel-head h2{font-size:clamp(1.45rem,1rem + 2.2vw,2rem);margin:.15rem 0}
+.mini-stats{display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.95rem 0;width:100%}
+@media(min-width:640px){.mini-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ms{padding:.6rem .75rem;min-width:0}
+.ms span{display:block;font-size:.72rem;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms b{font-size:1.25rem;font-variant-numeric:tabular-nums;font-weight:600;display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:space-between;align-items:center;margin:.95rem 0 .75rem;min-width:0}
+.toolbar .grp{display:flex;gap:.45rem;flex-wrap:wrap;min-width:0}
+.tasks{display:grid;gap:.45rem}
+.task{display:flex;align-items:center;gap:.3rem;padding:.24rem .35rem .24rem .15rem;border-radius:.95rem;background:var(--fill-1);border:1px solid var(--line);
+  transition:background .2s,border-color .2s}
+.task:hover{background:var(--fill-2)}
+.t-body{flex:1;min-width:0;padding:.28rem 0}
+.t-title{font-weight:500;font-size:.94rem;overflow-wrap:anywhere}
+.t-title.muted{font-style:italic;color:var(--text-3)}
+.t-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.22rem;align-items:center}
+.t-meta:empty{display:none}
+.t-actions{display:flex;flex:none}
+@media(hover:hover){.t-actions{opacity:.55;transition:opacity .2s}.task:hover .t-actions,.task:focus-within .t-actions{opacity:1}}
+.task.done{border-color:var(--text-3)}
+.task.done .t-title{color:var(--text-2);text-decoration:line-through;text-decoration-color:var(--text-3);text-decoration-thickness:1px}
+.chk{position:relative;display:grid;place-items:center;width:max(2.5rem,40px);height:max(2.5rem,40px);flex:none;cursor:pointer}
+.chk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.box{display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:.48rem;border:1.5px solid var(--text-3);color:var(--on-accent);
+  transition:background .2s,border-color .2s,transform .18s var(--ease)}
+.box .ic{width:.92rem;height:.92rem;stroke-width:2.6;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s var(--ease) .04s}
+.chk:hover .box{border-color:var(--text)} .chk:active .box{transform:scale(.88)}
+.chk input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.chk input:checked + .box .ic{stroke-dashoffset:0}
+.chk input:focus-visible + .box{outline:2px solid var(--text);outline-offset:3px}
+.task.pop .box{animation:pop .4s var(--ease)}
+@keyframes pop{40%{transform:scale(1.22)}to{transform:scale(1)}}
+.empty{display:grid;justify-items:center;text-align:center;gap:.45rem;padding:1.45rem .85rem;border:1.5px dashed var(--text-3);border-radius:1.1rem}
+.empty.small{padding:.95rem .8rem}
+.empty-art{display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:.9rem;background:var(--fill-2);border:1px solid var(--line)}
+.empty p{color:var(--text-2);max-width:30rem;font-size:.86rem}
+.row-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.3rem}
+.notes-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.5rem}
+
+/* ============ CALENDAR ============ */
+.months{display:grid;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.28rem}
+.cal-dow{text-align:center;font-size:.68rem;color:var(--text-3);padding:.22rem 0}
+.cal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08rem;min-height:3.2rem;padding:.2rem .08rem;
+  border-radius:.8rem;border:1px solid transparent;background:transparent;color:var(--text-3);font-size:clamp(.72rem,.5rem + .75vw,.9rem)}
+.cal-cell .cd{font-size:.6rem;color:var(--text-3)}
+.cal-cell.in{background:var(--fill-2);border-color:var(--line);color:var(--text);cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.cal-cell.in:hover{background:var(--fill-3);transform:translateY(-2px)} .cal-cell.in:active{transform:scale(.94)}
+.cal-cell.in b{font-weight:600}
+.cal-cell.today{box-shadow:0 0 0 2px var(--text)}
+.cal-cell.today::after{content:"";position:absolute;top:.25rem;right:.25rem;width:.3rem;height:.3rem;border-radius:50%;background:var(--text)}
+@media(max-width:560px){.cal-cell .cd{display:none}.cal-cell{min-height:2.65rem;border-radius:.62rem}.cal-grid{gap:.2rem}.mring{width:1rem;height:1rem}}
+.legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.75rem;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:.38rem}
+
+/* ============ PROGRESS ============ */
+.hist{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:clamp(2px,.45vw,5px);align-items:end}
+.hist button{display:grid;gap:.25rem;border:0;background:transparent;padding:0;justify-items:center;min-width:0}
+.hist .vbar{height:8.5rem;border-radius:.3rem}
+.hist em{font-style:normal;font-size:.6rem;color:var(--text-3);font-variant-numeric:tabular-nums}
+@media(max-width:720px){.hist button:not(:nth-child(5n)):not(:first-child) em{visibility:hidden}.hist .vbar{height:6.8rem}}
+.hist button:hover .vbar{outline:1px solid var(--text-3)}
+.rows{display:grid;gap:.75rem}
+.line-row{display:grid;gap:.32rem}
+.line-row header{display:flex;justify-content:space-between;gap:.8rem;font-size:.84rem}
+.line-row header span:last-child{color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stack{display:flex;height:.95rem;border-radius:99px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--fill-2) 0 6px,transparent 6px 12px);border:1px solid var(--line)}
+.stack i{display:block;transition:flex .8s var(--ease)}
+.s-done{background:var(--text)} .s-pend{background:var(--fill-3)}
+.metrics{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.prog-hero{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+
+/* ============ SETTINGS ============ */
+.settings{display:grid;gap:.9rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.85rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .t{font-weight:500;font-size:.94rem} .row .d{font-size:.78rem;color:var(--text-2);margin-top:.12rem}
+.row.stack-row{grid-template-columns:1fr}
+.slider-line{display:grid;grid-template-columns:minmax(0,1fr) 4rem;gap:.8rem;align-items:center}
+.slider-line output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:.88rem}
+.slider-head{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.wp-box{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.85rem;align-items:center}
+.wp-prev{aspect-ratio:16/10;border-radius:.85rem;border:1px solid var(--line);
+  background:linear-gradient(135deg,#faf8ff 0%,#ece3ff 40%,#c9adff 75%,#8b5cf6 100%) center/cover no-repeat;
+  display:grid;place-items:center;font-size:.68rem;color:#18112b;font-weight:600;text-align:center;padding:.25rem;overflow:hidden}
+.has-wp .wp-prev{background-image:var(--wp),linear-gradient(135deg,#faf8ff 0%,#ece3ff 40%,#c9adff 75%,#8b5cf6 100%);color:transparent}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.fonts{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(9.8rem,1fr))}
+.font-opt{display:grid;gap:.15rem;text-align:left;padding:.72rem .85rem;border-radius:.95rem;border:1px solid var(--line);background:var(--fill-1);
+  transition:background .2s,transform .18s var(--ease)}
+.font-opt:active{transform:scale(.97)} .font-opt:hover{background:var(--fill-2)}
+.font-opt[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.font-opt .sample{font-size:1.35rem;line-height:1.25} .font-opt small{font-size:.72rem;opacity:.7}
+.preview{padding:.9rem 1rem;display:grid;gap:.55rem}
+.preview h3{font-size:1.2rem} .preview .bn{font-size:1rem}
+.danger-zone{border-color:var(--text-3)}
+@media(max-width:620px){.row{grid-template-columns:1fr}.wp-box{grid-template-columns:1fr}.wp-prev{max-width:12rem}}
+
+/* ============ DIALOG & TOAST ============ */
+dialog{border:1px solid var(--glass-border);border-radius:1.35rem;padding:0;color:var(--text);width:min(30rem,calc(100vw - 1.2rem));
+  max-height:calc(100dvh - 1.2rem);background:rgba(var(--glass-rgb),max(var(--ga),.88));
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);box-shadow:var(--shadow);overflow:auto}
+dialog[open]{animation:dlgin .35s var(--ease)}
+dialog.closing{animation:dlgout .15s ease forwards}
+dialog::backdrop{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@keyframes dlgin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dlgout{to{opacity:0;transform:translateY(6px) scale(.98)}}
+.dlg-body{display:grid;gap:.85rem;padding:1.15rem}
+.dlg-body h3{font-size:1.18rem;margin-top:.15rem}
+.field{display:grid;gap:.32rem} .field>span{font-size:.78rem;color:var(--text-2)}
+.field-row{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips button{border:1px solid var(--line);background:var(--fill-1);border-radius:99px;padding:.22rem .65rem;font-size:.75rem;min-height:1.85rem;transition:background .2s}
+.chips button:hover{background:var(--fill-3)}
+.dlg-actions{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap}
+#toasts{position:fixed;z-index:80;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);display:grid;gap:.4rem;
+  width:max-content;max-width:calc(100vw - 20px);justify-items:center;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:.75rem;padding:.55rem .65rem .55rem 1rem;border-radius:999px;font-size:.84rem;
+  background:rgba(var(--glass-rgb),max(var(--ga),.86));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  border:1px solid var(--glass-border);box-shadow:var(--shadow);animation:toast-in .4s var(--ease)}
+.toast.out{animation:toast-out .25s ease forwards}
+.toast button{border:0;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:.25rem .8rem;min-height:1.85rem;font-size:.78rem;font-weight:500}
+.toast:not(:has(button)){padding-right:1rem}
+@keyframes toast-in{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toast-out{to{opacity:0;transform:translateY(6px)}}
+.foot{text-align:center;color:var(--text-3);font-size:.72rem;padding:.65rem}
+
+/* ============ COMPACT MOBILE UI (< 640px) ============ */
+@media(max-width:640px){
+  .island{top:calc(env(safe-area-inset-top,0px) + 6px);padding:.22rem}
+  .island.compact a{width:min(46px,calc((100vw - 22px) / 5));height:36px}
+  .island.compact .ic{width:18px;height:18px}
+  .app{padding:max(3.85rem,58px) .55rem 3.2rem;gap:.65rem}
+  .view{gap:.65rem}
+  .card{padding:.78rem .85rem;border-radius:1.1rem}
+  .panel{padding:.78rem .85rem;border-radius:1.1rem}
+  .sec-head{margin-bottom:.6rem;gap:.5rem}
+  .card h2{font-size:1.05rem}
+  .card h3{font-size:.92rem}
+  .strip-wrap{padding:.28rem;gap:.15rem;border-radius:1rem}
+  .day-chip{min-width:3rem;padding:.32rem .34rem;border-radius:.72rem}
+  .day-chip b{font-size:.86rem}
+  .day-chip span{font-size:.62rem}
+  .panel-head h2{font-size:1.35rem}
+  .mini-stats{gap:.4rem;margin:.7rem 0}
+  .ms{padding:.48rem .58rem;border-radius:.75rem}
+  .ms b{font-size:1.1rem}
+  .toolbar{gap:.4rem;margin:.7rem 0 .55rem}
+  .btn{min-height:2.25rem;padding:.36rem .78rem;font-size:.8rem}
+  .icon-btn{width:2.15rem;height:2.15rem}
+  .task{padding:.18rem .28rem .18rem .1rem;border-radius:.82rem}
+  .chk{width:2.25rem;height:2.25rem}
+  .box{width:1.28rem;height:1.28rem;border-radius:.42rem}
+  .t-title{font-size:.9rem}
+  .empty{padding:1.05rem .65rem;border-radius:.95rem}
+  .empty-art{width:2.4rem;height:2.4rem;border-radius:.72rem}
+  .hero{padding:.85rem;gap:.75rem;border-radius:1.1rem}
+  .hero h1{font-size:1.48rem;margin:.35rem 0 .45rem}
+  .hero .lead{font-size:.86rem}
+  .hero-meta,.hero-cta{margin-top:.65rem;gap:.4rem}
+  .hero-side{padding:.78rem;border-radius:.85rem}
+  .big-num{font-size:2.35rem}
+  .stats{gap:.5rem}
+  .stat{padding:.68rem .75rem;border-radius:.95rem}
+  .stat-val{font-size:1.35rem;margin-top:.38rem}
+  .stat-cap{font-size:.7rem}
+  .quick{gap:.38rem;grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr))}
+  .qd{padding:.45rem .52rem;border-radius:.72rem}
+  .qd b{font-size:.96rem}
+  .page-title h1{font-size:1.35rem}
+  .page-title p{font-size:.84rem}
+  .row{padding:.65rem 0;gap:.55rem}
+  .foot{padding:.5rem;font-size:.68rem}
+}
+
+/* ============ OLDER PHONES (LITE UI) & REDUCE MOTION ============ */
+[data-lite=on] .glass,
+[data-lite=on] .island,
+[data-lite=on] dialog,
+[data-lite=on] dialog::backdrop,
+[data-lite=on] .toast{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+[data-lite=on] .glass{
+  background:rgba(var(--glass-rgb),clamp(.78,calc(1 - var(--ga)),.96))!important;
+}
+[data-lite=on] .island{
+  background:rgba(var(--glass-rgb),.92)!important;
+}
+[data-lite=on] .orb,
+[data-lite=on] #wp{
+  filter:none!important;
+  animation:none!important;
+}
+[data-lite=on] .has-wp #wp-ov{
+  opacity:1;
+  background:rgba(var(--ov-rgb),max(var(--overlay),.22));
+}
+
+[data-motion=reduced] *,[data-motion=reduced] *::before,[data-motion=reduced] *::after{
+  animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+[data-motion=reduced] .orb{animation:none}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="grad"></div><div class="orb a"></div><div class="orb b"></div><div id="wp"></div><div id="wp-ov"></div></div>
+
+<a class="brand" href="#/home" aria-label="EXAM SPRINT home"><i></i>EXAM SPRINT</a>
+
+<nav class="island" aria-label="Main navigation">
+  <span class="ind" aria-hidden="true"></span>
+  <a href="#/home" data-nav="home"><span class="ico"></span><span class="lbl">Home</span></a>
+  <a href="#/plan" data-nav="plan"><span class="ico"></span><span class="lbl">Daily Plan</span></a>
+  <a href="#/calendar" data-nav="calendar"><span class="ico"></span><span class="lbl">Calendar</span></a>
+  <a href="#/progress" data-nav="progress"><span class="ico"></span><span class="lbl">Progress</span></a>
+  <a href="#/settings" data-nav="settings"><span class="ico"></span><span class="lbl">Settings</span></a>
+</nav>
+
+<main class="app"><div id="view" class="view" tabindex="-1"></div><p class="foot">EXAM SPRINT · your data stays on this device</p></main>
+
+<dialog id="dlg" aria-modal="true"></dialog>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<input type="file" id="file-wp" accept="image/*" hidden>
+<input type="file" id="file-import" accept="application/json,.json" hidden>
+<noscript><p style="padding:6rem 1rem;text-align:center">EXAM SPRINT needs JavaScript to run.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+/* ===================== UTILITIES ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const pad = n => String(n).padStart(2, '0');
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const fmtMin = m => !m ? '' : m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}`;
+
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+  plan:'<path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/><path d="M11 6h10M11 12h10M11 18h10"/>',
+  calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/>',
+  progress:'<path d="M5 21V11M12 21V4M19 21v-8"/>',
+  settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+  download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
+  flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.2 1 2 2 2 0-3-.5-5 1-8z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  left:'<path d="m15 5-7 7 7 7"/>', right:'<path d="m9 5 7 7-7 7"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3v3.5a5 5 0 0 0 2 4l1 1.5-1 1.5a5 5 0 0 0-2 4V21M17 3v3.5a5 5 0 0 1-2 4L14 12l1 1.5a5 5 0 0 1 2 4V21"/>',
+  reset:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>'
+};
+const icon = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+
+/* ===================== DATES (32 days, generated) ===================== */
+const COUNT = 32;
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const DAYS = Array.from({ length: COUNT }, (_, i) => {
+  const date = new Date(2026, 11, 12 + i, 12);
+  return { n: i + 1, key: keyOf(date), date, week: Math.floor(i / 7) };
+});
+const BY_KEY = new Map(DAYS.map(d => [d.key, d]));
+const fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
+const todayKey = () => keyOf(new Date());
+const utc = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const diffDays = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+
+/* ===================== SETTINGS & DATA ===================== */
+const FONTS = {
+  plex:{ name:'IBM Plex Mono', kind:'Monospace', stack:"'IBM Plex Mono','Noto Sans Bengali','Kalpurush','Nirmala UI','Bangla MN',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" },
+  jb:{ name:'JetBrains Mono', kind:'Monospace', stack:"'JetBrains Mono','Noto Sans Bengali','Kalpurush','Nirmala UI','Bangla MN',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" },
+  inter:{ name:'Inter', kind:'Sans-serif', stack:"'Inter','Noto Sans Bengali','Kalpurush','Nirmala UI','Bangla MN',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" },
+  serif:{ name:'Newsreader', kind:'Serif', stack:"'Newsreader','Noto Serif Bengali','Noto Sans Bengali','Kalpurush','Nirmala UI',Georgia,'Times New Roman',serif" }
+};
+const DEFAULTS = {
+  theme:'dark', font:'plex', size:14, blur:0, overlay:0, transp:75,
+  wpPos:'center', motion:'system', entrance:true, animProgress:true,
+  weekStart:1, lastDay:null, liteMode:false, useDefaultWp:true
+};
+const LS_DATA = 'examSprint.data.v1', LS_SET = 'examSprint.settings.v2';
+
+function sanitizeSettings(r) {
+  const o = {}; if (!r || typeof r !== 'object') return o;
+  if (['dark','light'].includes(r.theme)) o.theme = r.theme;
+  if (r.font in FONTS) o.font = r.font;
+  if (Number.isFinite(+r.size)) o.size = clamp(Math.round(+r.size), 14, 24);
+  if (Number.isFinite(+r.blur)) o.blur = clamp(Math.round(+r.blur), 0, 40);
+  if (Number.isFinite(+r.overlay)) o.overlay = clamp(Math.round(+r.overlay), 0, 90);
+  if (Number.isFinite(+r.transp)) o.transp = clamp(Math.round(+r.transp), 10, 90);
+  if (['center','top','bottom','contain'].includes(r.wpPos)) o.wpPos = r.wpPos;
+  if (['system','full','reduced'].includes(r.motion)) o.motion = r.motion;
+  if (typeof r.entrance === 'boolean') o.entrance = r.entrance;
+  if (typeof r.animProgress === 'boolean') o.animProgress = r.animProgress;
+  if (typeof r.liteMode === 'boolean') o.liteMode = r.liteMode;
+  if (typeof r.useDefaultWp === 'boolean') o.useDefaultWp = r.useDefaultWp;
+  if ([0,1,6].includes(+r.weekStart)) o.weekStart = +r.weekStart;
+  if (Number.isInteger(r.lastDay) && r.lastDay >= 1 && r.lastDay <= COUNT) o.lastDay = r.lastDay;
+  return o;
+}
+function sanitizeData(r) {
+  const out = { tasks: {}, notes: {} };
+  DAYS.forEach(d => {
+    const arr = r && r.tasks && r.tasks[d.key];
+    out.tasks[d.key] = Array.isArray(arr) ? arr.filter(t => t && typeof t === 'object').slice(0, 300).map(t => {
+      const m = parseInt(t.minutes, 10);
+      return { id: String(t.id || uid()).slice(0, 40), title: String(t.title || '').slice(0, 200),
+        subject: String(t.subject || '').trim().slice(0, 60), minutes: m > 0 ? Math.min(m, 1440) : null, done: !!t.done };
+    }) : [];
+    const n = r && r.notes && r.notes[d.key];
+    if (typeof n === 'string' && n) out.notes[d.key] = n.slice(0, 8000);
+  });
+  return out;
+}
+
+/* ===================== 32-DAY STUDY SCHEDULE SEED ===================== */
+const SCHEDULE_PLAN = [
+  // DAY 01 — 12 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১১ — সম্পূর্ণ অধ্যায়', 60],
+    ['উচ্চতর গণিত', 'অধ্যায় ৯ — সম্পূর্ণ অধ্যায়', 60],
+    ['পদার্থবিজ্ঞান', 'অধ্যায় ১০ — স্থির তড়িৎ', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: ফুলের বিবাহ', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: কপোতাক্ষ নদ', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৫', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৬', 15],
+    ['English 1st Paper', 'Unit 11 — Renewable Energy', 45],
+    ['English 2nd Paper', 'Parts of Speech', 15],
+    ['English 2nd Paper', 'Articles', 15],
+    ['English 2nd Paper', 'Prepositions', 15],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'আখিরাত', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'আখিরাত জীবনের কয়েকটি স্তর', 30],
+    ['Daily Revision', 'Recall all topics studied today', 30],
+    ['Daily Revision', 'Written practice and correction', 30]
+  ],
+  // DAY 02 — 13 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১১ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'অধ্যায় ৯ — Problem Practice', 60],
+    ['রসায়ন', 'অধ্যায় ৫ — রাসায়নিক বন্ধন', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: সুভা', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: অন্ধ বধূ', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৭', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৮', 15],
+    ['English 1st Paper', 'Unit 12 — Roots', 45],
+    ['English 2nd Paper', 'Parts of the Sentence', 25],
+    ['English 2nd Paper', 'Right Form of Verbs', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'সৎকর্মশীল ও নৈতিক জীবন গঠনে আখিরাতে বিশ্বাসের ভূমিকা', 60],
+    ['Daily Revision', 'Revise Day 1', 30],
+    ['Daily Revision', 'Practise mathematics and grammar', 30]
+  ],
+  // DAY 03 — 14 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১২ — সম্পূর্ণ অধ্যায়', 60],
+    ['উচ্চতর গণিত', 'অধ্যায় ১০ — সম্পূর্ণ অধ্যায়', 60],
+    ['জীববিজ্ঞান', 'অধ্যায় ১১ — জীবের প্রজনন', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: বই পড়া', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: ঝর্ণার গান', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৯', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ১০', 15],
+    ['English 1st Paper', 'Unit 13 — Media and e-communications', 45],
+    ['English 2nd Paper', 'Narration / Speech', 45],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'মহানবি (সা.)-এর হাদিস ১–৫', 60],
+    ['Daily Revision', 'Revise Days 1–2', 30],
+    ['Daily Revision', 'Practise written answers', 30]
+  ],
+  // DAY 04 — 15 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১২ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'অধ্যায় ১০ — Problem Practice', 60],
+    ['পদার্থবিজ্ঞান', 'অধ্যায় ১১ — চল বিদ্যুৎ', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: অভাগীর স্বর্গ', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: সেই দিন এই মাঠ', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ২৫', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ২৬', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ২৭', 10],
+    ['English 1st Paper', 'Unit 14 — Pleasure and Purpose', 45],
+    ['English 2nd Paper', 'Kinds of Sentences', 15],
+    ['English 2nd Paper', 'Sentence Patterns', 15],
+    ['English 2nd Paper', 'Voice Change', 15],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'মহানবি (সা.)-এর হাদিস ৬–১০', 60],
+    ['Daily Revision', 'Revise Days 1–3', 30],
+    ['Daily Revision', 'Solve mathematics and science questions', 30]
+  ],
+  // DAY 05 — 16 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১৩ — সম্পূর্ণ অধ্যায়', 60],
+    ['উচ্চতর গণিত', 'অধ্যায় ১৩ — ঘন জ্যামিতি ও ভেক্টর', 60],
+    ['রসায়ন', 'অধ্যায় ৬ — মোলের ধারণা ও রাসায়নিক গণনা', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: পল্লী সাহিত্য', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: যাব আমি তোমার দেশে', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ২৮', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ২৯', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩০', 10],
+    ['English 1st Paper', 'Dialogue 1 — Pastime (between two friends)', 25],
+    ['English 1st Paper', 'Dialogue 2 — Importance of Physical Exercise', 20],
+    ['English 2nd Paper', 'Comparison of Degree', 20],
+    ['English 2nd Paper', 'Completing Sentences', 25],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'ইজমা', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'আল-কিয়াস', 30],
+    ['Daily Revision', 'Revise previous mathematics chapters', 30],
+    ['Daily Revision', 'Practise chemical calculations', 30]
+  ],
+  // DAY 06 — 17 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১৩ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'অধ্যায় ১৩ — Problem Practice', 60],
+    ['জীববিজ্ঞান', 'অধ্যায় ১২ — জীবের বংশগতি ও বিবর্তন', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: আম-আঁটির ভেঁপু', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: আমি কোনো আগন্তুক নই', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩১', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩২', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩৩', 10],
+    ['English 1st Paper', 'Dialogue 3 — Importance of Learning English', 25],
+    ['English 1st Paper', 'Dialogue 4 — Importance of Reading Newspapers', 20],
+    ['English 2nd Paper', 'Use of Suffixes and Prefixes', 25],
+    ['English 2nd Paper', 'Tag Questions', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'শরিয়তের আহকাম সংক্রান্ত পরিভাষা', 60],
+    ['Daily Revision', 'Revise previous topics', 30],
+    ['Daily Revision', 'Practise English grammar', 30]
+  ],
+  // DAY 07 — 18 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১৪ — সম্পূর্ণ অধ্যায়', 60],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ১', 60],
+    ['পদার্থবিজ্ঞান', 'অধ্যায় ১২ — বিদ্যুতের চৌম্বক ক্রিয়া', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: নিমগাছ', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: রানার', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩৪', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩৫', 10],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩৬', 10],
+    ['English 1st Paper', 'Dialogue 5 — Opening a Bank Account', 25],
+    ['English 1st Paper', 'Dialogue 6 — Leave of Absence for Three Days', 20],
+    ['English 2nd Paper', 'Sentence Connectors', 25],
+    ['English 2nd Paper', 'Capitalization and Punctuation', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'জিহাদ', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'জিহাদ ও সন্ত্রাসবাদ', 30],
+    ['Daily Revision', 'Revise Week 1 topics', 30],
+    ['Daily Revision', 'Conduct a short weekly self-test', 30]
+  ],
+  // DAY 08 — 19 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১৪ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ২', 60],
+    ['রসায়ন', 'অধ্যায় ১০ — খনিজ সম্পদ: ধাতু ও অধাতু', 90],
+    ['বাংলা ১ম পত্র', 'গদ্য: প্রবাস বন্ধু', 15],
+    ['বাংলা ১ম পত্র', 'কবিতা: তোমাকে পাওয়ার জন্য হে স্বাধীনতা', 15],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩৭', 6],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩৮', 6],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ: পরিচ্ছেদ ৩৯', 6],
+    ['বাংলা ২য় পত্র', 'সংবাদপত্রে প্রকাশের জন্য আবেদন পত্র ১', 6],
+    ['বাংলা ২য় পত্র', 'সংবাদপত্রে প্রকাশের জন্য আবেদন পত্র ২', 6],
+    ['English 1st Paper', 'Dialogue 7 — Admission in a New School', 25],
+    ['English 1st Paper', 'Dialogue 8 — Air Pollution (Cause, Effect and Remedy)', 20],
+    ['English 2nd Paper', 'Formal Letter 1 — Requesting Increased Library Facilities', 25],
+    ['English 2nd Paper', 'Formal Letter 2 — Requesting Steps to Solve the Arsenic Problem', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'মিতব্যয়িতা', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'আত্মশুদ্ধি', 30],
+    ['Daily Revision', 'Revise all eight covered literature topics', 30],
+    ['Daily Revision', 'Practise application writing', 30]
+  ],
+  // DAY 09 — 20 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১৫ — সম্পূর্ণ অধ্যায়', 60],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ৩', 60],
+    ['জীববিজ্ঞান', 'অধ্যায় ১৩ — জীবের পরিবেশ', 90],
+    ['বাংলা ১ম পত্র', 'বহিপীর — প্রথম অংশ', 30],
+    ['বাংলা ২য় পত্র', 'বিরচন: পরিচ্ছেদ ৪২', 15],
+    ['বাংলা ২য় পত্র', 'বিরচন: পরিচ্ছেদ ৪৩', 15],
+    ['English 1st Paper', 'Dialogue 9 — Issuing a Transfer Certificate', 25],
+    ['English 1st Paper', 'Dialogue 10 — How to Eradicate Illiteracy', 20],
+    ['English 2nd Paper', 'Formal Letter 3 — Requesting a Seat in the Hostel', 25],
+    ['English 2nd Paper', 'Formal Letter 4 — Requesting a Testimonial', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'সৎকাজের আদেশ ও অসৎকাজের নিষেধ', 60],
+    ['Daily Revision', 'Revise all dialogues', 30],
+    ['Daily Revision', 'Practise drama questions', 30]
+  ],
+  // DAY 10 — 21 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১৫ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ১২', 60],
+    ['পদার্থবিজ্ঞান', 'অধ্যায় ১৩ — আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স', 90],
+    ['বাংলা ১ম পত্র', 'বহিপীর — সম্পূর্ণ নাটক', 15],
+    ['বাংলা ১ম পত্র', 'বহিপীর — চরিত্র, ঘটনা ও প্রশ্নোত্তর', 15],
+    ['বাংলা ২য় পত্র', 'ব্যক্তিগত পত্র ১', 8],
+    ['বাংলা ২য় পত্র', 'ব্যক্তিগত পত্র ২', 8],
+    ['বাংলা ২য় পত্র', 'ব্যক্তিগত পত্র ৩', 7],
+    ['বাংলা ২য় পত্র', 'ব্যক্তিগত পত্র ৪', 7],
+    ['English 1st Paper', 'Completing Story 1 — Failure is the Pillar of Success', 25],
+    ['English 1st Paper', 'Completing Story 2 — A Poor Cobbler', 20],
+    ['English 2nd Paper', 'Formal Letter 5 — Complaining Against Anti-Social Activities', 25],
+    ['English 2nd Paper', 'Notice 6 — Observing 21st February', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'প্রতারণা', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'গিবত', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'হিংসা', 20],
+    ['Daily Revision', 'Practise drama-related questions', 30],
+    ['Daily Revision', 'Revise English writing', 30]
+  ],
+  // DAY 11 — 22 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১০ — ত্রিকোণমিতি', 60],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ৮ — ত্রিকোণমিতি', 60],
+    ['রসায়ন', 'অধ্যায় ১১ — খনিজ সম্পদ: জীবাশ্ম', 90],
+    ['বাংলা ২য় পত্র', 'অনুচ্ছেদ: জাতীয় সংগীত', 30],
+    ['বাংলা ২য় পত্র', 'অনুচ্ছেদ: কম্পিউটার', 30],
+    ['English 1st Paper', 'Completing Story 3 — Sheikh Saadi', 25],
+    ['English 1st Paper', 'Completing Story 4 — The Crow and the Pitcher', 20],
+    ['English 2nd Paper', 'Paragraph 1 — Mobile Phone', 25],
+    ['English 2nd Paper', 'Paragraph 2 — Tree Plantation', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'ফিতনা-ফাসাদ', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'কর্মবিমুখতা', 30],
+    ['Daily Revision', 'Revise Bangla writing formats', 30],
+    ['Daily Revision', 'Practise English paragraphs', 30]
+  ],
+  // DAY 12 — 23 December 2026
+  [
+    ['সাধারণ গণিত', 'অধ্যায় ১০ — Trigonometry Problem Practice', 60],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ১৪ — সম্ভাবনা', 60],
+    ['জীববিজ্ঞান', 'অধ্যায় ১৪ — জীবপ্রযুক্তি', 90],
+    ['বাংলা ২য় পত্র', 'অনুচ্ছেদ: মোবাইল ফোন', 30],
+    ['বাংলা ২য় পত্র', 'অনুচ্ছেদ: আন্তর্জাতিক মাতৃভাষা দিবস', 30],
+    ['English 1st Paper', 'Completing Story 5 — Hamelin, a Town in Germany', 25],
+    ['English 1st Paper', 'Completing Story 6 — A Fox Without a Tail', 20],
+    ['English 2nd Paper', 'Paragraph 3 — A Rainy Day', 25],
+    ['English 2nd Paper', 'Paragraph 4 — Independence Day', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'সুদ', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'ঘুষ', 30],
+    ['Daily Revision', 'Revise biology and trigonometry', 30],
+    ['Daily Revision', 'Practise story writing', 30]
+  ],
+  // DAY 13 — 24 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ৩', 60],
+    ['উচ্চতর গণিত', 'Mixed Problem Practice', 60],
+    ['পদার্থবিজ্ঞান', 'পুনরালোচনা: অধ্যায় ৪', 90],
+    ['বাংলা ২য় পত্র', 'অনুচ্ছেদ: বইমেলা', 30],
+    ['বাংলা ২য় পত্র', 'অনুচ্ছেদ: স্বাধীনতা দিবস', 30],
+    ['English 1st Paper', 'Completing Story 7 — The Goose that Laid Golden Eggs', 25],
+    ['English 1st Paper', 'Completing Story 8 — Saving a Drowning Boy', 20],
+    ['English 2nd Paper', 'Paragraph 5 — A Good Teacher', 25],
+    ['English 2nd Paper', 'Paragraph 6 — Deforestation', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'ইমাম বুখারি (রহ.)', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'ইমাম আবু হানিফা (রহ.)', 30],
+    ['Daily Revision', 'Revise General Math Chapter 3', 30],
+    ['Daily Revision', 'Practise physics questions', 30]
+  ],
+  // DAY 14 — 25 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ৩ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'Mixed Revision and Weak Topics', 60],
+    ['রসায়ন', 'অধ্যায় ১২ — আমাদের জীবনে রসায়ন', 90],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ১', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ২', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ৩', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ৪', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ৫', 12],
+    ['English 1st Paper', 'Completing Story 9 — Rakibul Got a Money Bag', 25],
+    ['English 1st Paper', 'Completing Story 10 — The Hare and the Tortoise', 20],
+    ['English 2nd Paper', 'Paragraph 7 — Artificial Intelligence', 25],
+    ['English 2nd Paper', 'Paragraph 8 — Book Fair', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'ইমাম গাযালি (রহ.)', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'ইবনে জারির আত-তাবারি (রহ.)', 30],
+    ['Daily Revision', 'Revise all ten stories', 30],
+    ['Daily Revision', 'Revise Chemistry Chapters 5, 6 and 10–12', 30]
+  ],
+  // DAY 15 — 26 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ৭', 60],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ১', 20],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ২', 20],
+    ['উচ্চতর গণিত', 'পুনরালোচনা: অধ্যায় ৩ — Mixed Practice', 20],
+    ['পদার্থবিজ্ঞান', 'পুনরালোচনা: অধ্যায় ৫', 90],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ১১', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ১২', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ১৩', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ১৪', 12],
+    ['বাংলা ২য় পত্র', 'ভাবসম্প্রসারণ ১৫', 12],
+    ['English 1st Paper', 'Revise Unit 11 — Renewable Energy', 12],
+    ['English 1st Paper', 'Revise Unit 12 — Roots', 11],
+    ['English 1st Paper', 'Revise Unit 13 — Media and e-communications', 11],
+    ['English 1st Paper', 'Revise Unit 14 — Pleasure and Purpose', 11],
+    ['English 2nd Paper', 'Paragraph 9 — School Magazine', 25],
+    ['English 2nd Paper', 'Paragraph 10 — Air Pollution', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'জ্ঞান-বিজ্ঞান ও প্রযুক্তিতে মুসলমানদের অবদান: চিকিৎসাশাস্ত্র', 15],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'জ্ঞান-বিজ্ঞান ও প্রযুক্তিতে মুসলমানদের অবদান: রসায়নশাস্ত্র', 15],
+    ['ICT', 'Chapter 05', 30],
+    ['Daily Revision', 'Revise all prose and poetry', 30],
+    ['Daily Revision', 'Practise English comprehension', 30]
+  ],
+  // DAY 16 — 27 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ৭ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'Mixed Revision', 60],
+    ['জীববিজ্ঞান', 'পুনরালোচনা: অধ্যায় ১', 45],
+    ['জীববিজ্ঞান', 'পুনরালোচনা: অধ্যায় ২', 45],
+    ['বাংলা ২য় পত্র', 'সারাংশ ৭', 15],
+    ['বাংলা ২য় পত্র', 'সারাংশ ৮', 15],
+    ['বাংলা ২য় পত্র', 'সারমর্ম ৭', 15],
+    ['বাংলা ২য় পত্র', 'সারমর্ম ৮', 15],
+    ['English 1st Paper', 'Revise all 10 dialogues', 45],
+    ['English 2nd Paper', 'Composition 1 — A Journey by Train', 25],
+    ['English 2nd Paper', 'Composition 2 — Science in Everyday Life', 20],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'জ্ঞান-বিজ্ঞান ও প্রযুক্তিতে মুসলমানদের অবদান: ভূগোলশাস্ত্র', 15],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'জ্ঞান-বিজ্ঞান ও প্রযুক্তিতে মুসলমানদের অবদান: গণিতশাস্ত্র', 15],
+    ['ICT', 'Chapter 06', 30],
+    ['Daily Revision', 'Revise Biology Chapters 1–2', 30],
+    ['Daily Revision', 'Practise summary and composition writing', 30]
+  ],
+  // DAY 17 — 28 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ১৬ — পরিমিতি', 60],
+    ['উচ্চতর গণিত', 'Mixed Model Test', 60],
+    ['জীববিজ্ঞান', 'পুনরালোচনা: অধ্যায় ৩', 45],
+    ['জীববিজ্ঞান', 'পুনরালোচনা: অধ্যায় ৪', 45],
+    ['বাংলা ২য় পত্র', 'সারাংশ ৯', 15],
+    ['বাংলা ২য় পত্র', 'সারাংশ ১০', 15],
+    ['বাংলা ২য় পত্র', 'সারমর্ম ৯', 15],
+    ['বাংলা ২য় পত্র', 'সারমর্ম ১০', 15],
+    ['English 1st Paper', 'Revise all 10 completing stories', 45],
+    ['English 2nd Paper', 'Composition 3 — A Journey by Bus', 25],
+    ['English 2nd Paper', 'Composition 4 — Duties of a Student', 20],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'অধ্যায় ২ — স্বাধীন বাংলাদেশ', 60],
+    ['Daily Revision', 'Biology diagram practice', 30],
+    ['Daily Revision', 'Revise mathematics formulas', 30]
+  ],
+  // DAY 18 — 29 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ১৬ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'Model Question Practice', 60],
+    ['জীববিজ্ঞান', 'পুনরালোচনা: অধ্যায় ৫', 45],
+    ['জীববিজ্ঞান', 'পুনরালোচনা: অধ্যায় ৬', 45],
+    ['বাংলা ২য় পত্র', 'সংবাদ প্রতিবেদন ১', 20],
+    ['বাংলা ২য় পত্র', 'সংবাদ প্রতিবেদন ২', 20],
+    ['বাংলা ২য় পত্র', 'সংবাদ প্রতিবেদন ৩', 20],
+    ['English 1st Paper', 'Timed English 1st Paper Practice', 45],
+    ['English 2nd Paper', 'Composition 5 — Your Native Village', 25],
+    ['English 2nd Paper', 'Composition 6 — The Season You Like Most', 20],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'অধ্যায় ৪ — বাংলাদেশের ভূপ্রকৃতি ও জলবায়ু', 60],
+    ['Daily Revision', 'Revise Biology Chapters 1–6', 30],
+    ['Daily Revision', 'Practise timed writing', 30]
+  ],
+  // DAY 19 — 30 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ১৭ — পরিসংখ্যান', 60],
+    ['উচ্চতর গণিত', 'Weak Topic Correction', 60],
+    ['পদার্থবিজ্ঞান', 'অধ্যায়ভিত্তিক ব্যবহারিক অনুসিদ্ধান্তসমূহ', 45],
+    ['পদার্থবিজ্ঞান', 'Physics Mixed Questions', 45],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ Test: পরিচ্ছেদ ৫–১০', 30],
+    ['বাংলা ২য় পত্র', 'ব্যাকরণ Test: পরিচ্ছেদ ২৫–৩৯', 30],
+    ['English 1st Paper', 'Correct the previous timed test', 25],
+    ['English 1st Paper', 'Revise weak areas', 20],
+    ['English 2nd Paper', 'Composition 7 — Aim in Life', 45],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'অধ্যায় ৭ — বাংলাদেশ সরকারের বিভিন্ন অঙ্গ ও প্রশাসন ব্যবস্থা', 60],
+    ['Daily Revision', 'Practise statistics', 30],
+    ['Daily Revision', 'Revise physics practical concepts', 30]
+  ],
+  // DAY 20 — 31 December 2026
+  [
+    ['সাধারণ গণিত', 'পুনরালোচনা: অধ্যায় ১৭ — Problem Practice', 60],
+    ['উচ্চতর গণিত', 'Formula and Theorem Revision', 60],
+    ['রসায়ন', 'Chemical Calculation', 45],
+    ['রসায়ন', 'Important Chemical Reactions', 45],
+    ['বাংলা ২য় পত্র', 'প্রবন্ধ: ক্রিকেটে বাংলাদেশ', 30],
+    ['বাংলা ২য় পত্র', 'প্রবন্ধ: সময়ানুবর্তিতা', 30],
+    ['English 2nd Paper', 'Revise all 11 grammar items', 45],
+    ['English 2nd Paper', 'Complete written grammar practice', 45],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'অধ্যায় ১০ — টেকসই উন্নয়ন অভীষ্ট (এসডিজি)', 60],
+    ['Daily Revision', 'Revise Mathematics and Chemistry', 30],
+    ['Daily Revision', 'Practise English grammar', 30]
+  ],
+  // DAY 21 — 1 January 2027
+  [
+    ['সাধারণ গণিত', 'Complete Formula Sheet', 30],
+    ['সাধারণ গণিত', 'Mixed Exercise Practice', 30],
+    ['উচ্চতর গণিত', 'Complete Formula Sheet', 30],
+    ['উচ্চতর গণিত', 'Mixed Exercise Practice', 30],
+    ['বিজ্ঞান', 'Mixed Science MCQ Test', 30],
+    ['বিজ্ঞান', 'Mixed Science Written Test', 30],
+    ['বিজ্ঞান', 'Correct mistakes', 30],
+    ['বাংলা ২য় পত্র', 'প্রবন্ধ: অদম্য অগ্রযাত্রায় বাংলাদেশ', 30],
+    ['বাংলা ২য় পত্র', 'প্রবন্ধ: বাংলাদেশের মুক্তিযুদ্ধ', 30],
+    ['English 1st Paper', 'Revise weak areas of English 1st Paper', 45],
+    ['English 2nd Paper', 'Revise weak areas of English 2nd Paper', 45],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'অধ্যায় ১২ — বাংলাদেশ সরকারের অর্থ ও ব্যাংক ব্যবস্থা', 60],
+    ['Daily Revision', 'Review all major subjects', 30],
+    ['Daily Revision', 'Maintain a list of unresolved mistakes', 30]
+  ],
+  // DAY 22 — 2 January 2027
+  [
+    ['সাধারণ গণিত', 'Timed Mixed Practice', 60],
+    ['উচ্চতর গণিত', 'Timed Mixed Practice', 60],
+    ['বিজ্ঞান', 'Mixed Science Test', 45],
+    ['বিজ্ঞান', 'Test Correction', 45],
+    ['বাংলা ২য় পত্র', 'প্রবন্ধ: কৃষিকাজে বিজ্ঞান', 30],
+    ['বাংলা ২য় পত্র', 'প্রবন্ধ: মাদকাসক্তি ও এর প্রতিকার', 30],
+    ['English 2nd Paper', 'Complete Paragraph Writing Revision', 45],
+    ['English 2nd Paper', 'Complete Composition Writing Revision', 45],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'অধ্যায় ১৫ — বাংলাদেশের সামাজিক সমস্যা ও এর প্রতিকার', 60],
+    ['ICT', 'Revise Chapter 05', 30],
+    ['ICT', 'Revise Chapter 06', 30],
+    ['Daily Revision', 'Complete syllabus coverage audit', 30],
+    ['Daily Revision', 'Identify remaining weak topics', 30]
+  ],
+  // DAY 23 — 3 January 2027 (Diagnostic Testing Day)
+  [
+    ['বাংলা ১ম পত্র', 'Literature diagnostic test', 35],
+    ['বাংলা ২য় পত্র', 'Grammar and writing diagnostic test', 35],
+    ['English 1st Paper', 'Reading and writing test', 40],
+    ['English 2nd Paper', 'Grammar and composition test', 40],
+    ['সাধারণ গণিত', 'Diagnostic test', 45],
+    ['উচ্চতর গণিত', 'Diagnostic test', 45],
+    ['পদার্থবিজ্ঞান', 'Diagnostic test', 40],
+    ['রসায়ন', 'Diagnostic test', 40],
+    ['জীববিজ্ঞান', 'Diagnostic test', 40],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Short test', 30],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Short test', 30],
+    ['ICT', 'Short test', 30],
+    ['Daily Revision', 'Identify the weakest chapters in each subject', 30]
+  ],
+  // DAY 24 — 4 January 2027 (Bangla Mastery Day)
+  [
+    ['বাংলা ১ম পত্র', 'Revise all eight prose selections', 70],
+    ['বাংলা ১ম পত্র', 'Revise all eight poems', 70],
+    ['বাংলা ১ম পত্র', 'Revise the complete drama বহিপীর', 70],
+    ['বাংলা ২য় পত্র', 'Revise Bangla 2nd Paper Grammar', 70],
+    ['বাংলা ২য় পত্র', 'Revise all prescribed writing formats', 70],
+    ['বাংলা ২য় পত্র', 'Complete timed Bangla written practice', 70],
+    ['বাংলা ২য় পত্র', 'Correct spelling, grammar and answer presentation', 60]
+  ],
+  // DAY 25 — 5 January 2027 (English Mastery Day)
+  [
+    ['English 1st Paper', 'Revise Units 11–14', 60],
+    ['English 1st Paper', 'Revise all 10 dialogues', 60],
+    ['English 1st Paper', 'Revise all 10 completing stories', 60],
+    ['English 2nd Paper', 'Revise all 11 English 2nd Paper grammar items', 60],
+    ['English 2nd Paper', 'Revise all 6 formal letters and the notice', 60],
+    ['English 2nd Paper', 'Revise all 10 paragraphs', 60],
+    ['English 2nd Paper', 'Revise all 7 compositions', 60],
+    ['English 2nd Paper', 'Complete timed English practice', 60]
+  ],
+  // DAY 26 — 6 January 2027 (General Mathematics Mastery)
+  [
+    ['সাধারণ গণিত', 'Revise Chapters 11, 12 and 13', 60],
+    ['সাধারণ গণিত', 'Revise Chapters 14 and 15', 50],
+    ['সাধারণ গণিত', 'Revise Chapter 10 — Trigonometry', 50],
+    ['সাধারণ গণিত', 'Revise Chapter 3', 50],
+    ['সাধারণ গণিত', 'Revise Chapter 7', 50],
+    ['সাধারণ গণিত', 'Revise Chapter 16 — Mensuration', 50],
+    ['সাধারণ গণিত', 'Revise Chapter 17 — Statistics', 50],
+    ['সাধারণ গণিত', 'Solve one timed General Mathematics model test', 80],
+    ['সাধারণ গণিত', 'Correct every mistake', 40]
+  ],
+  // DAY 27 — 7 January 2027 (Higher Mathematics Mastery)
+  [
+    ['উচ্চতর গণিত', 'Revise Chapter 9', 40],
+    ['উচ্চতর গণিত', 'Revise Chapter 10', 40],
+    ['উচ্চতর গণিত', 'Revise Chapter 13 — Solid Geometry and Vectors', 45],
+    ['উচ্চতর গণিত', 'Revise Chapter 1', 40],
+    ['উচ্চতর গণিত', 'Revise Chapter 2', 40],
+    ['উচ্চতর গণিত', 'Revise Chapter 3', 40],
+    ['উচ্চতর গণিত', 'Revise Chapter 12', 40],
+    ['উচ্চতর গণিত', 'Revise Chapter 8 — Trigonometry', 45],
+    ['উচ্চতর গণিত', 'Revise Chapter 14 — Probability', 40],
+    ['উচ্চতর গণিত', 'Practise formulas and theorems', 40],
+    ['উচ্চতর গণিত', 'Solve one timed Higher Mathematics model test', 70]
+  ],
+  // DAY 28 — 8 January 2027 (Physics and Chemistry Mastery)
+  [
+    ['পদার্থবিজ্ঞান', 'Revise Chapter 10 — স্থির তড়িৎ', 35],
+    ['পদার্থবিজ্ঞান', 'Revise Chapter 11 — চল বিদ্যুৎ', 35],
+    ['পদার্থবিজ্ঞান', 'Revise Chapter 12 — বিদ্যুতের চৌম্বক ক্রিয়া', 35],
+    ['পদার্থবিজ্ঞান', 'Revise Chapter 13 — আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স', 35],
+    ['পদার্থবিজ্ঞান', 'Revise Chapters 4 and 5', 35],
+    ['পদার্থবিজ্ঞান', 'Practise numerical problems', 35],
+    ['পদার্থবিজ্ঞান', 'Revise practical অনুসিদ্ধান্তসমূহ', 30],
+    ['রসায়ন', 'Revise Chapter 5 — রাসায়নিক বন্ধন', 40],
+    ['রসায়ন', 'Revise Chapter 6 — মোলের ধারণা ও রাসায়নিক গণনা', 40],
+    ['রসায়ন', 'Revise Chapter 10 — খনিজ সম্পদ: ধাতু ও অধাতু', 40],
+    ['রসায়ন', 'Revise Chapter 11 — খনিজ সম্পদ: জীবাশ্ম', 40],
+    ['রসায়ন', 'Revise Chapter 12 — আমাদের জীবনে রসায়ন', 40],
+    ['রসায়ন', 'Practise chemical calculations and reactions', 40]
+  ],
+  // DAY 29 — 9 January 2027 (Biology and ICT Mastery)
+  [
+    ['জীববিজ্ঞান', 'Revise Chapters 11, 12, 13 and 14', 90],
+    ['জীববিজ্ঞান', 'Revise Chapters 1, 2, 3, 4, 5 and 6', 90],
+    ['জীববিজ্ঞান', 'Practise important diagrams', 75],
+    ['জীববিজ্ঞান', 'Practise definitions and creative questions', 75],
+    ['ICT', 'Revise Chapter 05', 50],
+    ['ICT', 'Revise Chapter 06', 50],
+    ['ICT', 'Practise important textbook questions', 50]
+  ],
+  // DAY 30 — 10 January 2027 (Islamic Studies and BGS Mastery)
+  [
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise Chapter 1 — আকাইদ ও নৈতিক জীবন', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise Chapter 2 — শরিয়তের উৎস', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise Chapter 3 — ইবাদত', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise Chapter 4 — আখলাক', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise Chapter 5 — আদর্শ জীবনচরিত', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise all 10 Hadith', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise all prescribed Muslim scholars', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Revise Muslim contributions to knowledge and science', 30],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Revise Chapter 2 — স্বাধীন বাংলাদেশ', 40],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Revise Chapter 4 — বাংলাদেশের ভূপ্রকৃতি ও জলবায়ু', 40],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Revise Chapter 7 — বাংলাদেশ সরকারের বিভিন্ন অঙ্গ ও প্রশাসন ব্যবস্থা', 40],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Revise Chapter 10 — টেকসই উন্নয়ন অভীষ্ট', 40],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Revise Chapter 12 — বাংলাদেশ সরকারের অর্থ ও ব্যাংক ব্যবস্থা', 40],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Revise Chapter 15 — বাংলাদেশের সামাজিক সমস্যা ও এর প্রতিকার', 40]
+  ],
+  // DAY 31 — 11 January 2027 (Writing Mastery Day)
+  [
+    ['বাংলা ২য় পত্র', 'Practise all prescribed paragraph topics', 30],
+    ['বাংলা ২য় পত্র', 'Practise all prescribed ভাবসম্প্রসারণ', 30],
+    ['বাংলা ২য় পত্র', 'Practise সারাংশ ও সারমর্ম', 30],
+    ['বাংলা ২য় পত্র', 'Practise personal letters', 30],
+    ['বাংলা ২য় পত্র', 'Practise applications', 30],
+    ['বাংলা ২য় পত্র', 'Practise reports', 30],
+    ['বাংলা ২য় পত্র', 'Practise all six compositions', 30],
+    ['বাংলা ২য় পত্র', 'Complete a timed writing test', 45],
+    ['English 2nd Paper', 'Practise all grammar categories', 35],
+    ['English 2nd Paper', 'Practise formal letters and notice', 35],
+    ['English 2nd Paper', 'Practise all 10 paragraphs', 35],
+    ['English 2nd Paper', 'Practise all seven compositions', 35],
+    ['English 2nd Paper', 'Complete a timed writing test', 45],
+    ['Daily Revision', 'Check spelling, grammar, sentence structure, presentation, and time management', 40]
+  ],
+  // DAY 32 — 12 January 2027 (FINAL SYLLABUS AUDIT)
+  [
+    ['বাংলা ১ম পত্র', 'Final literature recall', 30],
+    ['বাংলা ২য় পত্র', 'Final grammar recall', 30],
+    ['English 1st Paper', 'Final comprehension and writing recall', 30],
+    ['English 2nd Paper', 'Final grammar and composition recall', 30],
+    ['সাধারণ গণিত', 'Final mixed question test', 35],
+    ['উচ্চতর গণিত', 'Final mixed question test', 35],
+    ['পদার্থবিজ্ঞান', 'Final formula and concept test', 30],
+    ['রসায়ন', 'Final calculation and reaction test', 30],
+    ['জীববিজ্ঞান', 'Final diagram and concept test', 30],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Final written recall', 25],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Final chapter recall', 25],
+    ['ICT', 'Final chapter recall', 25],
+    ['Daily Revision', 'Check every topic in the full syllabus', 25],
+    ['Daily Revision', 'Identify any incomplete tasks', 25],
+    ['Daily Revision', 'Reattempt important mistakes', 25],
+    ['Daily Revision', 'Confirm the complete syllabus has been covered', 25],
+    ['Daily Revision', 'Prepare the revision strategy for February and March', 25]
+  ]
+];
+
+function buildSeedData() {
+  const out = { tasks: {}, notes: {} };
+  DAYS.forEach((d, idx) => {
+    const items = SCHEDULE_PLAN[idx] || [];
+    out.tasks[d.key] = items.map(([subject, title, minutes], ti) => ({
+      id: `d${pad(d.n)}-t${pad(ti + 1)}`,
+      title,
+      subject,
+      minutes: minutes || null,
+      done: false
+    }));
+  });
+  return out;
+}
+
+const loadData = () => {
+  try {
+    const raw = localStorage.getItem(LS_DATA);
+    if (raw === null) {
+      const seeded = buildSeedData();
+      persist(LS_DATA, seeded);
+      return seeded;
+    }
+    const parsed = sanitizeData(JSON.parse(raw));
+    const hasAnyTask = DAYS.some(d => parsed.tasks[d.key].length > 0);
+    const hasAnyNote = Object.keys(parsed.notes).length > 0;
+    if (!hasAnyTask && !hasAnyNote && !localStorage.getItem('examSprint.userCleared')) {
+      const seeded = buildSeedData();
+      persist(LS_DATA, seeded);
+      return seeded;
+    }
+    return parsed;
+  } catch {
+    return buildSeedData();
+  }
+};
+const loadSettings = () => { try { return { ...DEFAULTS, ...sanitizeSettings(JSON.parse(localStorage.getItem(LS_SET))) }; } catch { return { ...DEFAULTS }; } };
+let data = loadData(), settings = loadSettings();
+let saveFailed = false, saveTimer;
+const persist = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); saveFailed = false; return true; }
+  catch { if (!saveFailed) { saveFailed = true; toast('Could not save: browser storage is full or blocked.'); } return false; } };
+const saveData = () => persist(LS_DATA, data);
+const saveSettings = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => persist(LS_SET, settings), 150); };
+
+/* ===================== INDEXEDDB & DEFAULT WHITE-PURPLE WALLPAPER ===================== */
+const WP_KEY = 'wallpaper';
+const idbOpen = () => new Promise((res, rej) => { const r = indexedDB.open('examSprint', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const idbOp = (mode, fn) => idbOpen().then(db => new Promise((res, rej) => {
+  const tx = db.transaction('kv', mode), rq = fn(tx.objectStore('kv'));
+  tx.oncomplete = () => { db.close(); res(rq.result); }; tx.onerror = tx.onabort = () => { db.close(); rej(tx.error); }; }));
+
+// Crisp white & purple abstract 3D glass wave wallpaper from Unsplash
+const DEFAULT_WP = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80';
+let wpUrl = null, customWp = false, hasActiveWp = false;
+
+function showWallpaper(blob, isDefault = false) {
+  if (wpUrl) { URL.revokeObjectURL(wpUrl); wpUrl = null; }
+  if (blob instanceof Blob) {
+    wpUrl = URL.createObjectURL(blob);
+    customWp = true;
+    hasActiveWp = true;
+    root.style.setProperty('--wp', `url("${wpUrl}")`);
+    root.classList.add('has-wp');
+  } else if (isDefault) {
+    customWp = false;
+    hasActiveWp = true;
+    root.style.setProperty('--wp', `url("${DEFAULT_WP}")`);
+    root.classList.add('has-wp');
+  } else {
+    customWp = false;
+    hasActiveWp = false;
+    root.style.removeProperty('--wp');
+    root.classList.remove('has-wp');
+  }
+}
+
+/* ===================== APPLY SETTINGS ===================== */
+const mqReduce = matchMedia('(prefers-reduced-motion: reduce)');
+const isReduced = () => settings.motion === 'reduced' || (settings.motion === 'system' && mqReduce.matches);
+const island = $('.island'), ind = $('.ind', island);
+function moveInd(instant) {
+  const a = $('a[aria-current=page]', island); if (!a) return;
+  if (instant) ind.style.transition = 'none';
+  ind.style.width = a.offsetWidth + 'px'; ind.style.height = a.offsetHeight + 'px';
+  ind.style.transform = `translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+  if (instant) { void ind.offsetWidth; ind.style.transition = ''; }
+}
+function layoutIsland() {
+  island.classList.remove('compact');
+  if (island.scrollWidth > island.clientWidth + 1) island.classList.add('compact');
+  moveInd(true);
+}
+function applySettings() {
+  const s = settings, st = root.style;
+  root.dataset.theme = s.theme; st.setProperty('--fs', s.size); st.setProperty('--font-main', FONTS[s.font].stack);
+  st.setProperty('--ga', ((100 - s.transp) / 100).toFixed(2)); st.setProperty('--bg-blur', s.blur + 'px');
+  st.setProperty('--overlay', (s.overlay / 100).toFixed(2));
+  root.dataset.wp = s.wpPos;
+  root.dataset.lite = s.liteMode ? 'on' : 'off';
+  root.dataset.motion = (isReduced() || s.liteMode) ? 'reduced' : 'full';
+  root.dataset.enter = (s.entrance && !s.liteMode) ? 'on' : 'off';
+  root.dataset.prog = (s.animProgress && !s.liteMode) ? 'on' : 'off';
+  $('meta[name=theme-color]').content = s.theme === 'dark' ? '#0d0b14' : '#f2eefc';
+  requestAnimationFrame(layoutIsland);
+}
+
+/* ===================== STATS ===================== */
+const dstat = k => { const t = data.tasks[k], total = t.length, done = t.filter(x => x.done).length;
+  return { total, done, left: total - done, pct: total ? Math.round(done / total * 100) : 0, mins: t.reduce((a, x) => a + (x.minutes || 0), 0) }; };
+const allTasks = () => DAYS.flatMap(d => data.tasks[d.key]);
+function overall() {
+  let total = 0, done = 0, active = 0, full = 0;
+  DAYS.forEach(d => { const s = dstat(d.key); total += s.total; done += s.done; if (s.total) active++; if (s.total && s.done === s.total) full++; });
+  return { total, done, left: total - done, pct: total ? Math.round(done / total * 100) : 0, active, full };
+}
+function streaks() {
+  const full = DAYS.map(d => { const s = dstat(d.key); return s.total > 0 && s.done === s.total; });
+  let best = 0, run = 0; full.forEach(f => { run = f ? run + 1 : 0; best = Math.max(best, run); });
+  const idx = diffDays(DAYS[0].key, todayKey()); let cur = 0;
+  if (idx >= 0) { let i = Math.min(idx, COUNT - 1); if (idx < COUNT && !full[i]) i--; while (i >= 0 && full[i]) { cur++; i--; } }
+  return { cur, best };
+}
+function weeks() {
+  return Array.from({ length: Math.ceil(COUNT / 7) }, (_, w) => {
+    const ds = DAYS.slice(w * 7, w * 7 + 7); let total = 0, done = 0;
+    ds.forEach(d => { const s = dstat(d.key); total += s.total; done += s.done; });
+    return { w, total, done, pct: total ? Math.round(done / total * 100) : 0,
+      label: `${fmtShort.format(ds[0].date)} – ${fmtShort.format(ds[ds.length - 1].date)}` };
+  });
+}
+const focusDay = () => DAYS[clamp(diffDays(DAYS[0].key, todayKey()), 0, COUNT - 1)];
+const sprintPos = () => diffDays(DAYS[0].key, todayKey());
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* ===================== UI PRIMITIVES ===================== */
+const ring = (p, id, cls = '') => `<div class="ring ${cls}" role="img" aria-label="${p}% complete"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="bar" cx="50" cy="50" r="44" pathLength="100" transform="rotate(-90 50 50)" data-p="${p}" data-pid="${id}" style="stroke-dashoffset:100"/></svg><span class="ring-val">${p}<small>%</small></span></div>`;
+const hbar = (p, id, cls = '') => `<span class="hbar ${cls}" aria-hidden="true"><i data-p="${p}" data-pid="${id}" style="--p:0"></i></span>`;
+const vbar = (p, id) => `<span class="vbar" aria-hidden="true"><i data-p="${p}" data-pid="${id}" style="--p:0"></i></span>`;
+const mring = (s) => s.total === 0
+  ? `<svg class="mring" viewBox="0 0 24 24" aria-hidden="true"><circle class="mt empty" cx="12" cy="12" r="9"/></svg>`
+  : s.done === s.total
+    ? `<svg class="mring" viewBox="0 0 24 24" aria-hidden="true"><circle class="mt" cx="12" cy="12" r="9"/><path class="mc" d="m7.5 12.5 3 3 6-6.5"/></svg>`
+    : `<svg class="mring" viewBox="0 0 24 24" aria-hidden="true"><circle class="mt" cx="12" cy="12" r="9"/><circle class="mb" cx="12" cy="12" r="9" pathLength="100" transform="rotate(-90 12 12)" style="stroke-dashoffset:${100 - s.pct}"/></svg>`;
+const seg = (key, opts, label) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, l, ic]) =>
+  `<button type="button" data-act="set" data-set="${key}" data-val="${v}" aria-pressed="${String(settings[key]) === String(v)}">${ic || ''}${l}</button>`).join('')}</div>`;
+const sw = (key, label) => `<button type="button" class="switch" role="switch" aria-label="${label}" aria-checked="${!!settings[key]}" data-act="toggle-set" data-set="${key}"></button>`;
+const slider = (k, t, d, min, max, u) => { const v = settings[k];
+  return `<div class="row stack-row"><div><div class="t" id="l-${k}">${t}</div><div class="d">${d}</div></div><div class="slider-line"><input type="range" data-slide="${k}" min="${min}" max="${max}" value="${v}" aria-labelledby="l-${k}" style="--fp:${(v - min) / (max - min) * 100}%"><output id="o-${k}" data-u="${u}">${v}${u}</output></div></div>`; };
+
+const prev = new Map();
+const setP = (el, v) => el.classList.contains('bar') ? (el.style.strokeDashoffset = 100 - v) : el.style.setProperty('--p', v);
+function paint(reset) {
+  if (reset) prev.clear();
+  const els = $$('[data-p]', view);
+  const changed = [];
+  els.forEach(el => {
+    const v = +el.dataset.p, p = prev.has(el.dataset.pid) ? prev.get(el.dataset.pid) : 0;
+    setP(el, p);
+    if (reset || p !== v) changed.push([el, v]);
+  });
+  if (changed.length) {
+    void view.offsetWidth;
+    changed.forEach(([el, v]) => { setP(el, v); prev.set(el.dataset.pid, v); });
+  }
+}
+
+/* ===================== TOAST & MODAL ===================== */
+function toast(msg, act) {
+  const box = $('#toasts'), el = document.createElement('div'); el.className = 'toast';
+  const sp = document.createElement('span'); sp.textContent = msg; el.append(sp);
+  let timer; const kill = () => { clearTimeout(timer); el.classList.add('out'); setTimeout(() => el.remove(), (isReduced() || settings.liteMode) ? 0 : 250); };
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act.label; b.onclick = () => { act.fn(); kill(); }; el.append(b); }
+  box.append(el); while (box.children.length > 3) box.firstChild.remove();
+  timer = setTimeout(kill, act ? 6000 : 3000);
+}
+const dlg = $('#dlg'); let ctx = {}, pending = null, lastFocus = null, closeTimer = null;
+function modal(html) {
+  clearTimeout(closeTimer);
+  if (!dlg.open && document.activeElement instanceof HTMLElement) lastFocus = document.activeElement;
+  dlg.innerHTML = html; dlg.classList.remove('closing');
+  const h = $('h3', dlg); dlg.setAttribute('aria-label', h ? h.textContent : 'Dialog');
+  if (!dlg.open) dlg.showModal();
+  const f = $('[autofocus],input:not([type=hidden]),textarea', dlg) || $('button.primary', dlg); if (f) f.focus();
+}
+function closeModal() {
+  if (!dlg.open || dlg.classList.contains('closing')) return;
+  dlg.classList.add('closing');
+  closeTimer = setTimeout(() => { if (dlg.open) dlg.close(); }, (isReduced() || settings.liteMode) ? 0 : 150);
+}
+dlg.addEventListener('close', () => {
+  clearTimeout(closeTimer); dlg.classList.remove('closing');
+  if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+  lastFocus = null;
+});
+dlg.addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
+dlg.addEventListener('click', e => { if (e.target === dlg) closeModal(); });
+const confirmDlg = (eyebrow, title, text, ok, form) => modal(`<form class="dlg-body" data-form="${form}"><div><span class="eyebrow">${eyebrow}</span><h3>${title}</h3></div><p class="muted">${text}</p><div class="dlg-actions"><button type="button" class="btn" data-act="close" autofocus>Cancel</button><button class="btn primary" type="submit">${ok}</button></div></form>`);
+
+/* ===================== TASK ACTIONS ===================== */
+function openTask(key, id) {
+  const t = id ? data.tasks[key].find(x => x.id === id) : null, d = BY_KEY.get(key); ctx = { key, id };
+  const subs = [...new Set(allTasks().map(x => x.subject).filter(Boolean))].sort();
+  modal(`<form class="dlg-body" data-form="task" autocomplete="off"><div><span class="eyebrow">Day ${pad(d.n)} · ${fmtShort.format(d.date)}</span><h3>${t ? 'Edit topic' : 'Add topic'}</h3></div>
+  <label class="field"><span>Topic / task name</span><input class="inp" name="title" maxlength="200" required value="${esc(t ? t.title : '')}"></label>
+  <div class="field-row"><label class="field"><span>Subject</span><input class="inp" name="subject" maxlength="60" value="${esc(t ? t.subject : '')}"></label>
+  <label class="field"><span>Estimated minutes (optional)</span><input class="inp" name="minutes" type="number" min="1" max="1440" inputmode="numeric" value="${t && t.minutes ? t.minutes : ''}"></label></div>
+  ${subs.length ? `<div class="chips" role="group" aria-label="Existing subjects">${subs.map(s => `<button type="button" data-act="pick-subject" data-val="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
+  <div class="dlg-actions"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary" type="submit">${t ? 'Save changes' : 'Add topic'}</button></div></form>`);
+}
+function openBulk(key) {
+  const d = BY_KEY.get(key); ctx = { key };
+  modal(`<form class="dlg-body" data-form="bulk"><div><span class="eyebrow">Day ${pad(d.n)} · ${fmtShort.format(d.date)}</span><h3>Add several empty slots</h3></div>
+  <label class="field"><span>Number of slots (1–20)</span><input class="inp" name="count" type="number" min="1" max="20" value="3" inputmode="numeric" required></label>
+  <p class="hint">Slots are created blank. Edit each one later to give it a name, subject and duration.</p>
+  <div class="dlg-actions"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary" type="submit">Create slots</button></div></form>`);
+}
+const FORMS = {
+  task(f) {
+    const fd = new FormData(f), title = String(fd.get('title')).trim(); if (!title) return;
+    const m = parseInt(fd.get('minutes'), 10), minutes = m > 0 ? Math.min(m, 1440) : null, subject = String(fd.get('subject')).trim();
+    const arr = data.tasks[ctx.key];
+    if (ctx.id) { const t = arr.find(x => x.id === ctx.id); if (t) Object.assign(t, { title, subject, minutes }); }
+    else { if (arr.length >= 300) return toast('A day can hold up to 300 topics.'); arr.push({ id: uid(), title, subject, minutes, done: false }); }
+    saveData(); closeModal(); render('update'); toast(ctx.id ? 'Topic updated' : 'Topic added');
+  },
+  bulk(f) {
+    const n = clamp(parseInt(new FormData(f).get('count'), 10) || 0, 1, 20), arr = data.tasks[ctx.key];
+    const k = Math.min(n, 300 - arr.length); if (k <= 0) return toast('A day can hold up to 300 topics.');
+    for (let i = 0; i < k; i++) arr.push({ id: uid(), title: '', subject: '', minutes: null, done: false });
+    saveData(); closeModal(); render('update'); toast(`${pl(k, 'empty slot')} added`);
+  },
+  reset() {
+    data = sanitizeData(null);
+    try { localStorage.setItem('examSprint.userCleared', '1'); } catch {}
+    saveData(); closeModal(); render('update'); toast('Progress reset');
+  },
+  seed() {
+    data = buildSeedData();
+    try { localStorage.removeItem('examSprint.userCleared'); } catch {}
+    saveData(); closeModal(); render('update'); toast('32-day schedule restored');
+  },
+  import() {
+    if (!pending) return; data = pending.data; saveData();
+    if (pending.settings) { Object.assign(settings, pending.settings); saveSettings(); applySettings(); }
+    pending = null; closeModal(); render('update'); toast('Progress imported');
+  }
+};
+dlg.addEventListener('submit', e => { e.preventDefault(); const f = FORMS[e.target.dataset.form]; if (f) f(e.target); });
+function toggle(key, id) {
+  const t = data.tasks[key].find(x => x.id === id); if (!t) return;
+  t.done = !t.done; saveData(); render('update');
+  const row = $(`.task[data-id="${id}"]`, view); if (row) row.classList.add('pop');
+}
+function delTask(key, id) {
+  const arr = data.tasks[key], i = arr.findIndex(t => t.id === id); if (i < 0) return;
+  const [t] = arr.splice(i, 1); saveData(); render('update');
+  toast('Topic deleted', { label: 'Undo', fn: () => { const a = data.tasks[key]; a.splice(Math.min(i, a.length), 0, t); saveData(); render('update'); } });
+}
+function step(dlt) { const n = clamp(route.day + dlt, 1, COUNT); if (n !== route.day) location.hash = '#/plan/' + n; }
+
+/* ===================== VIEW PARTS ===================== */
+let filter = 'all', curMode = 'enter';
+function taskRow(k, t) {
+  const name = t.title || 'Untitled slot';
+  return `<li class="task${t.done ? ' done' : ''}" data-id="${t.id}"><label class="chk"><input type="checkbox" data-act="toggle" data-day="${k}" data-id="${t.id}" ${t.done ? 'checked' : ''} aria-label="Mark complete: ${esc(name)}"><span class="box">${icon('check')}</span></label>
+  <div class="t-body"><div class="t-title${t.title ? '' : ' muted'}">${esc(name)}</div><div class="t-meta">${t.subject ? `<span class="chip">${esc(t.subject)}</span>` : ''}${t.minutes ? `<span class="chip">${icon('clock')}${fmtMin(t.minutes)}</span>` : ''}</div></div>
+  <div class="t-actions"><button class="icon-btn" data-act="edit" data-day="${k}" data-id="${t.id}" aria-label="Edit ${esc(name)}">${icon('pencil')}</button><button class="icon-btn" data-act="del" data-day="${k}" data-id="${t.id}" aria-label="Delete ${esc(name)}">${icon('trash')}</button></div></li>`;
+}
+const emptyDay = k => `<div class="empty"><span class="empty-art">${icon('list')}</span><h3>No topics for this day yet</h3><p>Add a topic now, or reserve empty slots and name them later.</p><div class="row-actions"><button class="btn primary" data-act="add" data-day="${k}">${icon('plus')}Add topic</button><button class="btn" data-act="bulk" data-day="${k}">Add slots</button></div></div>`;
+function tasksBlock(k, f = 'all') {
+  const all = data.tasks[k]; if (!all.length) return emptyDay(k);
+  const list = all.filter(t => f === 'all' || (f === 'done' ? t.done : !t.done));
+  if (!list.length) return `<div class="empty small"><p>${f === 'done' ? 'No completed topics yet.' : 'Nothing pending. Every topic is done.'}</p></div>`;
+  return `<ul class="tasks">${list.map(t => taskRow(k, t)).join('')}</ul>`;
+}
+const addButtons = k => `<div class="grp"><button class="btn primary" data-act="add" data-day="${k}">${icon('plus')}Add topic</button><button class="btn" data-act="bulk" data-day="${k}">Add slots</button></div>`;
+const status = s => !s.total ? 'No topics yet' : s.done === s.total ? 'Day complete' : s.done ? 'In progress' : 'Not started';
+const head = (eb, h, p) => `<header class="page-title reveal"><span class="eyebrow">${eb}</span><h1>${h}</h1><p>${p}</p></header>`;
+
+/* ===================== VIEWS ===================== */
+const VIEWS = {
+  home() {
+    const O = overall(), S = streaks(), fd = focusDay(), fs = dstat(fd.key), pos = sprintPos(), inR = pos >= 0 && pos < COUNT;
+    const left = pos < 0 ? -pos : Math.max(0, COUNT - 1 - pos);
+    const big = pos >= COUNT ? '0' : String(left);
+    const bigLbl = pos < 0 ? `${left === 1 ? 'day' : 'days'} until Day 01` : pos >= COUNT ? 'sprint finished' : left === 0 ? 'final day today' : `${left === 1 ? 'day' : 'days'} remaining`;
+    const elapsed = pos < 0 ? 0 : pos >= COUNT ? 100 : Math.round((pos + 1) / COUNT * 100);
+    const card = (i, ic, l, v, cap, sfx = '') => `<article class="glass stat reveal" style="--i:${i}"><div class="stat-top"><span class="ic-wrap">${icon(ic)}</span><h3>${l}</h3></div><div class="stat-val">${v}${sfx ? `<small>${sfx}</small>` : ''}</div><p class="stat-cap">${cap}</p></article>`;
+    const wk = weeks();
+    return `
+<section class="glass hero reveal"><div><span class="eyebrow">EXAM SPRINT</span><h1>Quiet effort, one day at a time.</h1>
+<p class="lead">${COUNT} days. One page per day. Add topics, tick them off, and track steady progress.</p>
+<div class="hero-meta"><span class="chip">${icon('calendar')}${fmtLong.format(new Date())}</span><span class="chip">${icon('hourglass')}${pl(COUNT, 'day')} · ${fmtShort.format(DAYS[0].date)} – ${fmtShort.format(DAYS[COUNT - 1].date)}</span></div>
+<div class="hero-cta"><a class="btn primary" href="#/plan/${fd.n}">${inR ? "Open today's plan" : `Open Day ${pad(fd.n)}`}${icon('arrow')}</a><a class="btn" href="#/calendar">${icon('calendar')}Calendar</a></div></div>
+<div class="inset hero-side"><span class="eyebrow">Sprint clock</span><div class="big-num">${big}</div><div class="muted">${bigLbl}</div>
+<div class="timeline">${hbar(elapsed, 'tl')}<div class="timeline-labels"><span>${fmtShort.format(DAYS[0].date)}</span><span>${elapsed}% elapsed</span><span>${fmtShort.format(DAYS[COUNT - 1].date)}</span></div></div></div></section>
+<section class="stats" aria-label="Progress overview">
+${card(1, 'list', 'Total study tasks', O.total, O.total ? `across ${pl(O.active, 'day')}` : 'No topics added yet')}
+${card(2, 'check', 'Completed', O.done, O.total ? `${O.pct}% of all tasks` : 'Nothing completed yet')}
+${card(3, 'hourglass', 'Remaining', O.left, O.total ? 'still to do' : 'Nothing pending')}
+${card(4, 'target', inR ? "Today's progress" : `Day ${pad(fd.n)} progress`, inR || fs.total ? fs.pct : '—', fs.total ? `${fs.done} of ${fs.total} done` : inR ? 'No topics today' : pos < 0 ? 'Not started yet' : 'Sprint ended', inR || fs.total ? '%' : '')}
+${card(5, 'progress', 'Overall completion', O.pct, O.total ? `${O.done} of ${O.total} tasks` : 'No data yet', '%')}
+${card(6, 'flame', 'Study streak', S.cur, `Best: ${pl(S.best, 'day')}`, S.cur === 1 ? 'day' : 'days')}</section>
+<div class="cols two">
+<section class="glass card reveal" style="--i:2" aria-labelledby="h-ov"><div class="sec-head"><h2 id="h-ov">Overall progress</h2></div><div class="ring-card">${ring(O.pct, 'ring-ov', 'lg')}
+<div class="ring-lines"><div><span class="muted">Completed</span><b>${O.done}</b></div><div><span class="muted">Remaining</span><b>${O.left}</b></div><div><span class="muted">Days fully complete</span><b>${O.full} / ${COUNT}</b></div></div></div></section>
+<section class="glass card reveal" style="--i:3" aria-labelledby="h-wk"><div class="sec-head"><div><h2 id="h-wk">Weekly progress</h2><p class="hint">${O.total ? 'Completion by sprint week' : 'Active once topics are added'}</p></div></div>
+<div class="wk-chart">${wk.map(w => `<div class="wk">${vbar(w.pct, 'wk' + w.w)}<b>${w.pct}%</b><span>W${w.w + 1}</span><small>${w.done}/${w.total}</small></div>`).join('')}</div></section></div>
+<section class="glass card reveal" style="--i:4" aria-labelledby="h-td"><div class="sec-head"><div><span class="eyebrow">${inR ? `Today · Day ${pad(fd.n)}` : pos < 0 ? `Up next · Day ${pad(fd.n)}` : `Final day · Day ${pad(fd.n)}`}</span><h2 id="h-td">${fmtLong.format(fd.date)}</h2></div>${ring(fs.pct, 'ring-today', 'sm')}</div>
+${tasksBlock(fd.key)}${fs.total ? `<div class="toolbar">${addButtons(fd.key)}<a class="btn" href="#/plan/${fd.n}">Open full day${icon('arrow')}</a></div>` : ''}</section>
+<section class="glass card reveal" style="--i:5" aria-labelledby="h-q"><div class="sec-head"><div><h2 id="h-q">Jump to any day</h2><p class="hint">All ${COUNT} days of the sprint</p></div></div>
+<div class="quick">${DAYS.map(d => { const s = dstat(d.key); return `<a class="qd${d.key === todayKey() ? ' today' : ''}${s.total && s.done === s.total ? ' full' : ''}" href="#/plan/${d.n}" aria-label="Day ${d.n}, ${fmtShort.format(d.date)}, ${s.pct}% complete"><b>${pad(d.n)}</b><span>${fmtShort.format(d.date)}</span>${hbar(s.pct, 'q' + d.n, 'mini')}</a>`; }).join('')}</div></section>`;
+  },
+
+  plan() {
+    const d = DAYS[route.day - 1], k = d.key, s = dstat(k), notes = data.notes[k] || '';
+    const f = (v, l) => `<button type="button" data-act="filter" data-val="${v}" aria-pressed="${filter === v}">${l}</button>`;
+    const rv = curMode === 'enter' ? ' reveal' : '';
+    return `
+<nav class="glass strip-wrap${rv}" aria-label="Choose a day"><button class="icon-btn" data-act="step" data-d="-1" aria-label="Previous day" ${d.n === 1 ? 'disabled' : ''}>${icon('left')}</button>
+<div class="strip">${DAYS.map(x => { const ss = dstat(x.key); return `<a class="day-chip${x.n === d.n ? ' on' : ''}${x.key === todayKey() ? ' is-today' : ''}" href="#/plan/${x.n}" ${x.n === d.n ? 'aria-current="true"' : ''} aria-label="Day ${x.n}, ${fmtShort.format(x.date)}, ${ss.pct}% complete"><b>${pad(x.n)}</b><span>${fmtShort.format(x.date)}</span>${hbar(ss.pct, 'c' + x.n, 'mini')}</a>`; }).join('')}</div>
+<button class="icon-btn" data-act="step" data-d="1" aria-label="Next day" ${d.n === COUNT ? 'disabled' : ''}>${icon('right')}</button></nav>
+<section class="glass panel${rv}" aria-labelledby="day-h">
+<div class="panel-head"><div><span class="eyebrow">Day ${pad(d.n)} of ${COUNT}${d.key === todayKey() ? ' · Today' : ''}</span><h2 id="day-h">Day ${pad(d.n)}</h2><p class="muted">${fmtLong.format(d.date)}</p></div>${ring(s.pct, 'ring-day', 'lg')}</div>
+<div class="mini-stats"><div class="inset ms"><span>Completed</span><b>${s.done}</b></div><div class="inset ms"><span>Remaining</span><b>${s.left}</b></div><div class="inset ms"><span>Total topics</span><b>${s.total}</b></div><div class="inset ms"><span>Planned time</span><b>${s.mins ? fmtMin(s.mins) : '—'}</b></div></div>
+<div class="sec-head" style="margin-bottom:0"><span class="badge${s.total && s.done === s.total ? ' on' : ''}">${s.total && s.done === s.total ? icon('check') : ''}${status(s)}</span><span class="hint">${s.pct}% of this day</span></div>
+<div style="margin-top:.55rem">${hbar(s.pct, 'bar-day')}</div>
+<div class="toolbar"><div class="seg" role="group" aria-label="Filter topics">${f('all', 'All')}${f('pending', 'Pending')}${f('done', 'Completed')}</div>${addButtons(k)}</div>
+${tasksBlock(k, filter)}
+<section style="margin-top:1.25rem" aria-labelledby="nt-h"><div class="notes-head"><h3 id="nt-h">Daily notes</h3><span class="hint" id="note-state" aria-live="polite">${notes ? 'Saved' : 'Autosaves as you type'}</span></div>
+<textarea class="inp" data-note="${k}" aria-labelledby="nt-h" placeholder="Write anything about this day…">${esc(notes)}</textarea></section></section>`;
+  },
+
+  calendar() {
+    const mk = (y, m) => {
+      const first = new Date(y, m, 1, 12), n = new Date(y, m + 1, 0).getDate(), ws = settings.weekStart, lead = (first.getDay() - ws + 7) % 7;
+      const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], dow = Array.from({ length: 7 }, (_, i) => names[(ws + i) % 7]);
+      let cells = dow.map(x => `<div class="cal-dow" aria-hidden="true">${x}</div>`).join('') + '<div></div>'.repeat(lead);
+      for (let dd = 1; dd <= n; dd++) {
+        const key = keyOf(new Date(y, m, dd, 12)), D = BY_KEY.get(key), td = key === todayKey() ? ' today' : '';
+        if (D) { const s = dstat(key); cells += `<a class="cal-cell in${td}" href="#/plan/${D.n}" aria-label="Day ${D.n}, ${fmtShort.format(D.date)}, ${status(s)}${td ? ', today' : ''}"><b>${dd}</b><span class="cd">D${pad(D.n)}</span>${mring(s)}</a>`; }
+        else cells += `<div class="cal-cell${td}"><span>${dd}</span></div>`;
+      }
+      const inSprint = DAYS.filter(d => d.date.getFullYear() === y && d.date.getMonth() === m).length;
+      return `<section class="glass card reveal" aria-label="${fmtMonth.format(first)}"><div class="sec-head"><h2>${fmtMonth.format(first)}</h2><span class="hint">${pl(inSprint, 'sprint day')}</span></div><div class="cal-grid">${cells}</div></section>`;
+    };
+    const a = DAYS[0].date, b = DAYS[COUNT - 1].date, out = [];
+    for (let y = a.getFullYear(), m = a.getMonth(); y < b.getFullYear() || (y === b.getFullYear() && m <= b.getMonth()); m++) { if (m > 11) { m = 0; y++; } out.push(mk(y, m)); }
+    return `${head('Calendar', 'The sprint at a glance', 'Shaded days belong to the sprint. Tap a day to open its planner.')}
+<div class="legend reveal" style="padding:0 .25rem"><span>${mring({ total: 1, done: 1 })}Complete</span><span>${mring({ total: 4, done: 2, pct: 50 })}In progress</span><span>${mring({ total: 0 })}Empty</span><span><i class="badge" style="padding:.05rem .45rem">12</i>Today</span></div>
+<div class="months">${out.join('')}</div>`;
+  },
+
+  progress() {
+    const O = overall(), S = streaks(), wk = weeks();
+    const subj = new Map(); allTasks().forEach(t => { const n = t.subject || ''; const r = subj.get(n) || { total: 0, done: 0 }; r.total++; if (t.done) r.done++; subj.set(n, r); });
+    const named = [...subj.entries()].filter(([n]) => n).sort((x, y) => y[1].total - x[1].total), noSub = subj.get('');
+    const empty = (t, p) => `<div class="empty small"><span class="empty-art">${icon('progress')}</span><p><b>${t}</b><br>${p}</p></div>`;
+    const rows = named.map(([n, r], i) => ({ n, ...r })).concat(noSub && named.length ? [{ n: 'No subject', ...noSub }] : []);
+    return `${head('Progress', 'How the sprint is going', 'Calculated automatically from the topics you add and tick off.')}
+<section class="glass card reveal" style="--i:1"><div class="prog-hero">${ring(O.pct, 'ring-pg', 'xl')}<div class="metrics" style="flex:1;min-width:12rem">
+<div class="inset ms"><span>Completed</span><b>${O.done}</b></div><div class="inset ms"><span>Pending</span><b>${O.left}</b></div><div class="inset ms"><span>Total topics</span><b>${O.total}</b></div>
+<div class="inset ms"><span>Current streak</span><b>${S.cur}</b></div><div class="inset ms"><span>Best streak</span><b>${S.best}</b></div><div class="inset ms"><span>Days complete</span><b>${O.full}/${COUNT}</b></div></div></div></section>
+<div class="cols two"><section class="glass card reveal" style="--i:2"><div class="sec-head"><h2>Completed vs pending</h2></div>
+${O.total ? `<div class="stack" role="img" aria-label="${O.done} completed, ${O.left} pending"><i class="s-done" style="flex:${O.done}"></i><i class="s-pend" style="flex:${O.left}"></i></div><div class="legend" style="margin-top:.65rem"><span>${O.done} completed</span><span>${O.left} pending</span></div>` : empty('Nothing to compare yet', 'Add topics to see completed versus pending.')}</section>
+<section class="glass card reveal" style="--i:3"><div class="sec-head"><h2>Consistency</h2></div><div class="rows">
+<div class="line-row"><header><span>Days with topics</span><span>${O.active} / ${COUNT}</span></header>${hbar(Math.round(O.active / COUNT * 100), 'cs1')}</div>
+<div class="line-row"><header><span>Fully completed days</span><span>${O.full} / ${COUNT}</span></header>${hbar(Math.round(O.full / COUNT * 100), 'cs2')}</div>
+<div class="line-row"><header><span>Current streak</span><span>${pl(S.cur, 'day')}</span></header>${hbar(Math.round(S.cur / COUNT * 100), 'cs3')}</div></div></section></div>
+<section class="glass card reveal" style="--i:4"><div class="sec-head"><div><h2>Daily completion history</h2><p class="hint">Tap any day bar to open it.</p></div></div>
+${O.total ? `<div class="hist" role="group" aria-label="Daily completion history">${DAYS.map(d => { const s = dstat(d.key); return `<button type="button" data-act="goto" data-h="#/plan/${d.n}" aria-label="Day ${d.n}: ${s.pct}% complete" title="Day ${pad(d.n)} · ${s.pct}%">${vbar(s.pct, 'h' + d.n)}<em>${d.n}</em></button>`; }).join('')}</div>` : empty('No history yet', 'Daily bars appear once topics exist.')}</section>
+<div class="cols two"><section class="glass card reveal" style="--i:5"><div class="sec-head"><div><h2>Weekly statistics</h2><p class="hint">Consecutive 7-day blocks from Day 01</p></div></div><div class="rows">
+${wk.map(w => `<div class="line-row"><header><span>Week ${w.w + 1} <span class="hint">${w.label}</span></span><span>${w.done}/${w.total} · ${w.pct}%</span></header>${hbar(w.pct, 'wr' + w.w)}</div>`).join('')}</div></section>
+<section class="glass card reveal" style="--i:6"><div class="sec-head"><div><h2>Subject-wise progress</h2><p class="hint">Based on the subject set on each topic</p></div></div>
+${named.length ? `<div class="rows">${rows.map((r, i) => { const p = Math.round(r.done / r.total * 100); return `<div class="line-row"><header><span>${esc(r.n)}</span><span>${r.done}/${r.total} · ${p}%</span></header>${hbar(p, 'sj' + i)}</div>`; }).join('')}</div>` : empty('No subjects assigned', 'Give topics a subject and the breakdown appears here.')}</section></div>`;
+  },
+
+  settings() {
+    const nm = allTasks().length;
+    const wpLabel = customWp ? 'Custom wallpaper' : hasActiveWp ? 'Default White & Purple' : 'No wallpaper';
+    return `${head('Settings', 'Make it yours', 'Everything saves automatically and applies instantly.')}
+<div class="settings">
+<section class="glass card reveal" style="--i:1" aria-labelledby="s-pf"><div class="sec-head"><h2 id="s-pf">Performance & Older Phones</h2></div>
+<div class="row"><div><div class="t">Older phone mode (Lite UI)</div><div class="d">Turns off glass blur, heavy shadows, and background animations for fast, lag-free performance on older phones.</div></div>${sw('liteMode', 'Older phone mode')}</div>
+<div class="row"><div><div class="t">Motion & animations</div><div class="d">Choose Reduced to stop transitions and animations across the app.</div></div>${seg('motion', [['system', 'System'], ['full', 'Full'], ['reduced', 'Reduced']], 'Motion')}</div>
+<div class="row"><div><div class="t">Entrance animations</div><div class="d">Cards fade in when a page opens.</div></div>${sw('entrance', 'Entrance animations')}</div>
+<div class="row"><div><div class="t">Animated progress</div><div class="d">Rings and bars fill smoothly.</div></div>${sw('animProgress', 'Animated progress')}</div></section>
+<section class="glass card reveal" style="--i:2" aria-labelledby="s-ap"><div class="sec-head"><h2 id="s-ap">Appearance & Wallpaper</h2></div>
+<div class="row"><div><div class="t">Theme</div><div class="d">Controls glass tint and text contrast.</div></div>${seg('theme', [['dark', 'Dark', icon('moon')], ['light', 'Light', icon('sun')]], 'Theme')}</div>
+<div class="row stack-row"><div><div class="t">Wallpaper</div><div class="d">Default white &amp; purple wallpaper is active for everyone. Upload your own anytime.</div></div>
+<div class="wp-box"><div class="wp-prev">${wpLabel}</div><div class="btns"><button class="btn primary" data-act="wp-upload">${icon('upload')}Upload wallpaper</button><button class="btn" data-act="wp-remove" ${hasActiveWp ? '' : 'disabled'}>${icon('trash')}${customWp ? 'Reset to default' : 'Remove'}</button>${!hasActiveWp ? `<button class="btn" data-act="wp-default">Restore default</button>` : ''}</div></div></div>
+<div class="row"><div><div class="t">Wallpaper position</div><div class="d">Cover and centered is recommended.</div></div>${seg('wpPos', [['center', 'Centered'], ['top', 'Top'], ['bottom', 'Bottom'], ['contain', 'Fit']], 'Wallpaper position')}</div>
+${slider('blur', 'Background blur', 'Blur applied to the wallpaper (default 0px).', 0, 40, 'px')}
+${slider('overlay', 'Overlay opacity', 'Darkens or lightens wallpaper for contrast (default 0%).', 0, 90, '%')}
+${slider('transp', 'Glass transparency', 'Higher values show more wallpaper through panels (default 75%).', 10, 90, '%')}</section>
+<section class="glass card reveal" style="--i:3" aria-labelledby="s-ty"><div class="sec-head"><h2 id="s-ty">Typography & Calendar</h2></div>
+${slider('size', 'Font size', 'Scales the whole interface, 14–24 px (default 14px).', 14, 24, 'px')}
+<div class="row stack-row"><div><div class="t">Font style</div><div class="d">Bengali text uses Noto Sans Bengali in every style.</div></div>
+<div class="fonts">${Object.entries(FONTS).map(([k, f]) => `<button type="button" class="font-opt" data-act="set" data-set="font" data-val="${k}" aria-pressed="${settings.font === k}" style="font-family:${f.stack}"><span class="sample">Aa আ</span><b>${f.name}</b><small>${f.kind}</small></button>`).join('')}</div></div>
+<div class="row"><div><div class="t">Calendar week starts on</div></div>${seg('weekStart', [[1, 'Mon'], [0, 'Sun'], [6, 'Sat']], 'Week start')}</div>
+<div class="inset preview" style="margin-top:.4rem"><span class="eyebrow">Live preview</span><h3>Steady effort, quiet progress</h3><p>The quick brown fox jumps over the lazy dog. 0123456789</p><p class="bn" lang="bn">বাংলা লেখা এখানে সঠিকভাবে দেখা যাবে। ১২ ডিসেম্বর ২০২৬</p></div></section>
+<section class="glass card reveal" style="--i:4" aria-labelledby="s-dm"><div class="sec-head"><div><h2 id="s-dm">Data management</h2><p class="hint">${pl(nm, 'topic')} stored on this device. Wallpapers are not included in exports.</p></div></div>
+<div class="btns"><button class="btn" data-act="export">${icon('download')}Export JSON</button><button class="btn" data-act="import">${icon('upload')}Import JSON</button><button class="btn" data-act="seed">${icon('list')}Restore 32-day schedule</button></div></section>
+<section class="glass card danger-zone reveal" style="--i:5" aria-labelledby="s-rs"><div class="row" style="border:0;padding:0"><div><h2 id="s-rs">Reset progress</h2><div class="d">Deletes every topic, tick and note. Appearance settings stay.</div></div><button class="btn danger" data-act="reset">${icon('reset')}Reset…</button></div></section></div>`;
+  }
+};
+
+/* ===================== DATA IMPORT / EXPORT ===================== */
+function exportData() {
+  const payload = { app: 'exam-sprint', version: 1, exportedAt: new Date().toISOString(), range: { start: DAYS[0].key, end: DAYS[COUNT - 1].key }, settings: { ...settings }, data };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+  a.download = `exam-sprint-progress-${todayKey()}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Progress exported');
+}
+$('#file-import').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    if (f.size > 5e6) throw 0;
+    const o = JSON.parse(await f.text()), raw = o && o.data && o.data.tasks ? o.data : o;
+    if (!raw || typeof raw.tasks !== 'object' || !raw.tasks || !DAYS.some(d => d.key in raw.tasks)) throw 0;
+    pending = { data: sanitizeData(raw), settings: o.settings ? sanitizeSettings(o.settings) : null };
+    const n = Object.values(pending.data.tasks).reduce((a, t) => a + t.length, 0);
+    confirmDlg('Import', 'Replace current progress?', `This file contains ${pl(n, 'topic')}. Importing replaces all topics, ticks and notes currently stored.`, 'Import', 'import');
+  } catch { toast('Import failed: not a valid EXAM SPRINT export.'); }
+});
+const askReset = () => confirmDlg('Reset', 'Reset all progress?', 'Every topic, tick and note will be permanently deleted. Consider exporting a backup first. This cannot be undone.', 'Reset everything', 'reset');
+const askSeed = () => confirmDlg('Schedule', 'Restore the 32-day study schedule?', 'This replaces current tasks with the full 32-day EXAM SPRINT syllabus (all tasks marked incomplete).', 'Restore schedule', 'seed');
+
+/* ===================== SETTINGS CONTROLS ===================== */
+function setSetting(k, v) {
+  if (k === 'weekStart') v = +v; settings[k] = v; saveSettings(); applySettings();
+  $$('[data-set]', view).forEach(el => { const kk = el.dataset.set;
+    if (el.getAttribute('role') === 'switch') el.setAttribute('aria-checked', !!settings[kk]);
+    else el.setAttribute('aria-pressed', String(settings[kk]) === el.dataset.val); });
+}
+const removeWp = () => {
+  idbOp('readwrite', s => s.delete(WP_KEY)).catch(() => {});
+  if (customWp) {
+    settings.useDefaultWp = true;
+    saveSettings();
+    showWallpaper(null, true);
+    toast('Reverted to default white & purple wallpaper');
+  } else {
+    settings.useDefaultWp = false;
+    saveSettings();
+    showWallpaper(null, false);
+    toast('Wallpaper removed');
+  }
+  if (route.name === 'settings') render('update');
+};
+const restoreDefaultWp = () => {
+  settings.useDefaultWp = true;
+  saveSettings();
+  showWallpaper(null, true);
+  toast('Default white & purple wallpaper restored');
+  if (route.name === 'settings') render('update');
+};
+$('#file-wp').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!f.type.startsWith('image/')) return toast('Please choose an image file.');
+  if (f.size > 30e6) return toast('That image is over 30 MB. Please pick a smaller one.');
+  settings.useDefaultWp = true;
+  saveSettings();
+  showWallpaper(f); let ok = true;
+  try { await idbOp('readwrite', s => s.put(f, WP_KEY)); } catch { ok = false; }
+  toast(ok ? 'Custom wallpaper applied' : 'Wallpaper applied for this session only');
+  if (route.name === 'settings') render('update');
+});
+
+/* ===================== ROUTER & RENDER ===================== */
+const view = $('#view'); let route = null;
+const NAMES = ['home', 'plan', 'calendar', 'progress', 'settings'], TITLES = { home: 'Home', plan: 'Daily Plan', calendar: 'Calendar', progress: 'Progress', settings: 'Settings' };
+function parseHash() {
+  const m = (location.hash || '').replace(/^#\/?/, '').split('/'), name = NAMES.includes(m[0]) ? m[0] : 'home';
+  const n = parseInt(m[1], 10); return { name, day: name === 'plan' && n >= 1 && n <= COUNT ? n : null };
+}
+function onRoute() {
+  const p = parseHash(), old = route;
+  if (p.name === 'plan') { p.day = p.day || settings.lastDay || focusDay().n; if (settings.lastDay !== p.day) { settings.lastDay = p.day; saveSettings(); } }
+  route = p; render(old && old.name === p.name ? 'swap' : 'enter');
+}
+function render(mode = 'update') {
+  curMode = mode; const y = window.scrollY, ae = document.activeElement;
+  const fsel = ae && ae.dataset && ae.dataset.act && ae.dataset.id ? `[data-act="${ae.dataset.act}"][data-id="${ae.dataset.id}"]` : null;
+  const oldStrip = $('.strip', view), sl = oldStrip ? oldStrip.scrollLeft : 0;
+  view.className = 'view' + (mode === 'enter' ? '' : ' static');
+  view.innerHTML = VIEWS[route.name]();
+  $$('[data-nav]').forEach(a => a.dataset.nav === route.name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  moveInd(mode === 'enter' && !island.dataset.ready); island.dataset.ready = '1';
+  paint(mode === 'enter');
+  const strip = $('.strip', view);
+  if (strip) { const c = $('.day-chip.on', strip); strip.scrollLeft = mode === 'update' ? sl : c ? c.offsetLeft - strip.clientWidth / 2 + c.offsetWidth / 2 : 0; }
+  if (mode === 'swap') { const pn = $('.panel', view); if (pn) pn.classList.add('swap'); }
+  if (mode === 'enter') {
+    window.scrollTo(0, 0); view.focus({ preventScroll: true }); document.title = `${TITLES[route.name]} · EXAM SPRINT`;
+    if (!isReduced() && !settings.liteMode) { island.classList.remove('bump'); void island.offsetWidth; island.classList.add('bump'); }
+  } else window.scrollTo(0, y);
+  if (fsel) { const el = $(fsel, view); if (el) el.focus({ preventScroll: true }); }
+}
+
+/* ===================== EVENTS ===================== */
+const ACT = {
+  add: el => openTask(el.dataset.day), bulk: el => openBulk(el.dataset.day), edit: el => openTask(el.dataset.day, el.dataset.id),
+  del: el => delTask(el.dataset.day, el.dataset.id), step: el => step(+el.dataset.d), close: closeModal,
+  filter: el => { filter = el.dataset.val; render('update'); }, goto: el => { location.hash = el.dataset.h; },
+  'pick-subject': el => { const i = $('[name=subject]', dlg); if (i) { i.value = el.dataset.val; i.focus(); } },
+  set: el => setSetting(el.dataset.set, el.dataset.val), 'toggle-set': el => setSetting(el.dataset.set, el.getAttribute('aria-checked') !== 'true'),
+  'wp-upload': () => $('#file-wp').click(), 'wp-remove': removeWp, 'wp-default': restoreDefaultWp,
+  export: exportData, import: () => $('#file-import').click(), reset: askReset, seed: askSeed
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.type === 'checkbox' || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el); });
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.act === 'toggle') toggle(t.dataset.day, t.dataset.id); });
+let noteTimer;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.slide) {
+    const k = t.dataset.slide, o = $('#o-' + k); settings[k] = +t.value;
+    t.style.setProperty('--fp', ((t.value - t.min) / (t.max - t.min) * 100) + '%'); if (o) o.textContent = t.value + o.dataset.u;
+    applySettings(); saveSettings();
+  } else if (t.dataset.note) {
+    const k = t.dataset.note, v = t.value, s = $('#note-state'); if (s) s.textContent = 'Saving…';
+    clearTimeout(noteTimer); noteTimer = setTimeout(() => { if (v.trim()) data.notes[k] = v; else delete data.notes[k]; saveData(); const s2 = $('#note-state'); if (s2) s2.textContent = 'Saved'; }, 350);
+  }
+});
+addEventListener('keydown', e => {
+  if (!route || route.name !== 'plan' || dlg.open || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+});
+addEventListener('hashchange', onRoute);
+addEventListener('resize', layoutIsland);
+mqReduce.addEventListener('change', applySettings);
+
+/* ===================== SELF-TEST ===================== */
+window.examSprintSelfTest = () => {
+  const seed = buildSeedData();
+  const subjects = new Set(DAYS.flatMap(d => seed.tasks[d.key].map(t => t.subject)));
+  const core12 = ['বাংলা ১ম পত্র', 'বাংলা ২য় পত্র', 'English 1st Paper', 'English 2nd Paper', 'সাধারণ গণিত', 'উচ্চতর গণিত', 'পদার্থবিজ্ঞান', 'রসায়ন', 'জীববিজ্ঞান', 'ইসলাম ও নৈতিক শিক্ষা', 'বাংলাদেশ ও বিশ্বপরিচয়', 'ICT'];
+  const r = { thirtyTwoDays: DAYS.length === 32, startsDec12: DAYS[0].key === '2026-12-12', endsJan12: DAYS[31].key === '2027-01-12',
+    consecutive: DAYS.every((d, i) => i === 0 || diffDays(DAYS[i - 1].key, d.key) === 1), numbered: DAYS.every((d, i) => d.n === i + 1),
+    uniqueKeys: BY_KEY.size === 32, allDaysSeeded: DAYS.every(d => seed.tasks[d.key].length > 0),
+    all12SubjectsPresent: core12.every(s => subjects.has(s)), allInitiallyIncomplete: DAYS.every(d => seed.tasks[d.key].every(t => t.done === false)) };
+  console.table(r); return Object.values(r).every(Boolean);
+};
+
+/* ===================== INIT ===================== */
+$$('[data-nav]').forEach(a => { $('.ico', a).innerHTML = icon(a.dataset.nav); });
+applySettings();
+showWallpaper(null, settings.useDefaultWp);
+idbOp('readonly', s => s.get(WP_KEY)).then(b => {
+  if (b instanceof Blob) { showWallpaper(b, false); if (route && route.name === 'settings') render('update'); }
+}).catch(() => {});
+onRoute(); layoutIsland();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutIsland);
+let lastToday = todayKey();
+const checkDayRollover = () => { if (todayKey() !== lastToday) { lastToday = todayKey(); render('update'); } };
+setInterval(checkDayRollover, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDayRollover(); });
+})();
+</script>
+</body>
+</html>
