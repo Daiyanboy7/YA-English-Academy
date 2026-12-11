@@ -3,61 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090909" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Student Dashboard | YA English Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { fontFamily: { sans: ['DM Sans','sans-serif'] } } } };
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'] } } } };
   </script>
   <script src="config.js"></script>
   <script>window.__yaSession = requireAuth('student');</script>
   <style>
-    :root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:rgba(255,255,255,.09);--muted:#929292;--white:#f7f7f5}
+    :root{color-scheme:light;--bg:#f8f8f6;--panel:#fff;--panel2:#f4f4f1;--line:rgba(17,17,17,.10);--muted:#686868;--black:#111}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;background-image:radial-gradient(ellipse at 78% -12%,rgba(255,255,255,.13),transparent 34%),radial-gradient(ellipse at 0% 42%,rgba(120,120,120,.08),transparent 30%);background-attachment:fixed}
-    ::selection{background:#fff;color:#000}
+    body{margin:0;background:var(--bg);color:var(--black);font-family:'Inter',sans-serif}
+    body,body *{font-family:'Inter',sans-serif}
+    ::selection{background:#111;color:#fff}
     .shell{width:min(1180px,calc(100% - 44px));margin:auto}
-    .topbar{position:sticky;top:12px;z-index:30;margin:12px auto 0;width:min(1220px,calc(100% - 28px));border:1px solid rgba(255,255,255,.13);background:rgba(17,17,17,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:20px;box-shadow:0 16px 55px rgba(0,0,0,.28)}
-    .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#a9a9a9);color:#090909;font:800 14px Manrope;box-shadow:0 5px 22px rgba(255,255,255,.12)}
-    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#a5a5a5;font-weight:800}
-    .panel{background:linear-gradient(145deg,rgba(27,27,27,.96),rgba(15,15,15,.96));border:1px solid var(--line);border-radius:25px;box-shadow:0 22px 70px rgba(0,0,0,.22);position:relative;overflow:hidden}
-    .panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);pointer-events:none}
-    .welcome{background:radial-gradient(ellipse at 83% 15%,rgba(255,255,255,.19),transparent 34%),linear-gradient(120deg,#202020 0%,#111 55%,#090909 100%);min-height:220px}
-    .welcome:after{content:"YA";position:absolute;right:5%;bottom:-65px;font:800 clamp(150px,23vw,290px)/1 Manrope;letter-spacing:-.12em;color:rgba(255,255,255,.035);pointer-events:none}
+    .topbar{position:sticky;top:14px;z-index:30;margin:14px auto 0;width:min(1120px,calc(100% - 32px));border:1px solid rgba(17,17,17,.10);background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px;box-shadow:0 10px 34px rgba(17,17,17,.10)}
+    .brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#111;color:#fff;font:800 13px Inter;box-shadow:none}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#777;font-weight:800}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 38px rgba(17,17,17,.055);position:relative;overflow:hidden}
+    .panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(17,17,17,.08),transparent);pointer-events:none}
+    .welcome{background:#fff;min-height:220px}
+    .welcome:after{content:"YA";position:absolute;right:5%;bottom:-65px;font:800 clamp(150px,23vw,290px)/1 Inter;letter-spacing:-.12em;color:rgba(17,17,17,.035);pointer-events:none}
     .welcome-content{position:relative;z-index:1}
-    .action{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:11px 16px;font-size:12px;font-weight:800;transition:.22s ease;background:rgba(255,255,255,.055);color:#f5f5f5}
-    .action:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.13)}
-    .action.primary{background:#f4f4f2;color:#101010;border-color:#f4f4f2}.action.primary:hover{background:#d8d8d5}
-    .section-title{font:800 clamp(19px,2.4vw,24px)/1.2 Manrope;letter-spacing:-.045em}
-    .section-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#303030,#171717);border:1px solid rgba(255,255,255,.12);color:#eee}
+    .action{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(17,17,17,.12);border-radius:12px;padding:11px 16px;font-size:12px;font-weight:800;transition:.22s ease;background:#fff;color:#111}
+    .action:hover{transform:translateY(-2px);border-color:#111;background:#f7f7f4}
+    .action.primary{background:#111;color:#fff;border-color:#111}.action.primary:hover{background:#2b2b2b}
+    .section-title{font:800 clamp(19px,2.4vw,24px)/1.2 Inter;letter-spacing:-.045em}
+    .section-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#f1f1ee;border:1px solid rgba(17,17,17,.10);color:#111}
     .section-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:20px}
-    .count-pill{border:1px solid rgba(255,255,255,.15);background:#202020;border-radius:999px;padding:7px 12px;color:#c9c9c9;font-size:11px;font-weight:700}
-    .filter-btn{border:1px solid rgba(255,255,255,.12)!important;background:#171717!important;color:#aaa!important;border-radius:999px!important;padding:9px 16px!important;font-size:11px!important;font-weight:800!important;transition:.2s!important}
-    .filter-btn:hover{border-color:#aaa!important;color:white!important;transform:translateY(-1px)}
-    .filter-btn[data-filter="All"]{background:#f4f4f2!important;color:#111!important;border-color:#f4f4f2!important}
-    .filter-btn.active{background:#f4f4f2!important;color:#111!important;border-color:#f4f4f2!important}
-    .filter-btn:not(.active)[data-filter="All"]{background:#171717!important;color:#aaa!important;border-color:rgba(255,255,255,.12)!important}
-    #materialsGrid article{background:linear-gradient(145deg,#202020,#131313)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:21px!important;padding:19px!important;min-height:205px;transition:transform .25s,border-color .25s,box-shadow .25s}
-    #materialsGrid article:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.32)!important;box-shadow:0 18px 40px rgba(0,0,0,.3)}
-    #materialsGrid article h3{font:700 15px/1.45 Manrope;letter-spacing:-.02em}
-    #materialsGrid article .mt-4{border-color:rgba(255,255,255,.1)!important}
+    .count-pill{border:1px solid rgba(17,17,17,.10);background:#f5f5f2;border-radius:999px;padding:7px 12px;color:#555;font-size:11px;font-weight:700}
+    .filter-btn{border:1px solid rgba(17,17,17,.12)!important;background:#fff!important;color:#555!important;border-radius:999px!important;padding:9px 16px!important;font-size:11px!important;font-weight:800!important;transition:.2s!important}
+    .filter-btn:hover{border-color:#111!important;color:#111!important;transform:translateY(-1px)}
+    .filter-btn[data-filter="All"]{background:#111!important;color:#fff!important;border-color:#111!important}
+    .filter-btn.active{background:#111!important;color:#fff!important;border-color:#111!important}
+    .filter-btn:not(.active)[data-filter="All"]{background:#fff!important;color:#555!important;border-color:rgba(17,17,17,.12)!important}
+    #materialsGrid article{background:#fff!important;border:1px solid rgba(17,17,17,.10)!important;border-radius:20px!important;padding:19px!important;min-height:205px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    #materialsGrid article:hover{transform:translateY(-5px);border-color:rgba(17,17,17,.28)!important;box-shadow:0 18px 40px rgba(17,17,17,.10)}
+    #materialsGrid article h3{font:700 15px/1.45 Inter;letter-spacing:-.02em}
+    #materialsGrid article .mt-4{border-color:rgba(17,17,17,.08)!important}
     #materialsGrid article a,#materialsGrid article button{border-radius:11px!important;padding:10px!important;transition:.2s}
-    #materialsGrid article a{background:#292929!important;border-color:#454545!important}
-    #materialsGrid article button{background:#f1f1ef!important;color:#111!important}
+    #materialsGrid article a{background:#fff!important;border-color:rgba(17,17,17,.15)!important;color:#111!important}
+    #materialsGrid article button{background:#111!important;color:#fff!important}
     #materialsGrid article a:hover,#materialsGrid article button:hover{transform:translateY(-2px);filter:brightness(1.12)}
-    #scheduleCardsMobile article{background:linear-gradient(145deg,#202020,#131313)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:19px!important;padding:17px!important}
+    #scheduleCardsMobile article{background:#fff!important;border:1px solid rgba(17,17,17,.10)!important;border-radius:19px!important;padding:17px!important}
     table{border-spacing:0}
-    thead th{color:#888!important;font-size:10px!important;letter-spacing:.15em;padding-top:12px;padding-bottom:14px}
-    tbody tr{border-color:rgba(255,255,255,.08)!important;transition:background .2s}
-    tbody tr:hover{background:rgba(255,255,255,.045)}
+    thead th{color:#777!important;font-size:10px!important;letter-spacing:.15em;padding-top:12px;padding-bottom:14px}
+    tbody tr{border-color:rgba(17,17,17,.08)!important;transition:background .2s}
+    tbody tr:hover{background:#f7f7f4}
     tbody td{padding-top:17px!important;padding-bottom:17px!important}
-    #scheduleTableBody tr.bg-\[\#0A2347\]\/90{background:rgba(255,255,255,.055)!important}
+    #scheduleTableBody tr.bg-\[\#0A2347\]\/90{background:#f7f7f4!important}
     #dashboardAlert{border-radius:14px}
-    .filter-btn:focus-visible,.action:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}
+    .filter-btn:focus-visible,.action:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #111;outline-offset:3px}
+    .text-white,.text-neutral-200,.text-neutral-300,.text-neutral-400,.text-neutral-500,.text-neutral-600,.text-neutral-700{color:#111!important}
+    .text-neutral-400,.text-neutral-500,.text-neutral-600,.text-neutral-700{color:#777!important}
+    .border-white\/10,.border-white\/20,.border-white\/30,.border-white\/\[\.07\],.divide-white\/10{border-color:rgba(17,17,17,.10)!important}
+    .bg-white\/\[\.04\],.bg-white\/\[\.06\],.bg-white\/\[\.08\]{background:#fff!important}
+    .topbar .text-neutral-500,.topbar .text-neutral-700{color:#777!important}
     .fade-up{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
     @keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:640px){.shell{width:calc(100% - 28px)}.topbar{top:7px;margin-top:7px;width:calc(100% - 14px);border-radius:16px}.panel{border-radius:20px}.welcome{min-height:235px}.section-head{align-items:flex-start}.welcome:after{right:2%;bottom:-32px;font-size:170px}.action{padding:10px 12px}.filter-btn{padding:8px 13px!important}}
@@ -90,7 +96,7 @@
       <div class="welcome-content flex h-full flex-col justify-between gap-7 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
           <p class="eyebrow flex items-center gap-2"><span class="h-px w-7 bg-white/60"></span> YOUR LEARNING SPACE</p>
-          <h1 class="mt-4 font-extrabold tracking-[-.065em] text-white" style="font-family:Manrope;font-size:clamp(34px,6vw,58px);line-height:1.04">Welcome back,<br><span id="welcomeName" class="text-neutral-400">Student</span><span class="text-white">.</span></h1>
+          <h1 class="mt-4 font-extrabold tracking-[-.065em] text-white" style="font-family:Inter;font-size:clamp(34px,6vw,58px);line-height:1.04">Welcome back,<br><span id="welcomeName" class="text-neutral-400">Student</span><span class="text-white">.</span></h1>
           <p class="mt-4 text-xs leading-6 text-neutral-400 sm:text-sm">Login ID <span id="studentLoginId" class="font-bold text-neutral-200"></span><span class="mx-2 text-neutral-700">•</span>Your classes and study resources, all in one place.</p>
         </div>
         <div class="flex flex-wrap gap-2">
